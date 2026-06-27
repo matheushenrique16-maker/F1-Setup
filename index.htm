@@ -43,7 +43,6 @@
   .cool .b1{background:radial-gradient(circle,#27b6ff,transparent 62%)}
   .cool .b2{background:radial-gradient(circle,#4d6dff,transparent 62%)}
   .cool .b3{background:radial-gradient(circle,#16d0c4,transparent 64%)}
-  /* fine grid texture */
   .bg::after{content:"";position:absolute;inset:0;
     background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
                      linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
@@ -106,8 +105,6 @@
   .df .bar{width:48px;height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
   .df .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent1),var(--accent2))}
   .df .lab{font:600 9.5px var(--mono);letter-spacing:.12em;color:var(--mut2);text-transform:uppercase}
-  .badge-test{font:700 8.5px var(--mono);letter-spacing:.1em;color:#0b1022;background:linear-gradient(120deg,#3fe0a0,#26c6da);
-    padding:2px 6px;border-radius:6px;white-space:nowrap}
   .empty{text-align:center;color:var(--mut2);padding:40px 10px;font-size:14px}
 
   /* ---------- sheet ---------- */
@@ -134,7 +131,6 @@
   .tag{font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);
     border:1px solid var(--line);background:var(--glass);padding:4px 9px;border-radius:7px}
   .tag.df-tag{color:var(--ink);border-color:color-mix(in srgb,var(--accent1) 45%,var(--line))}
-  .tag.test{color:#0b1022;background:linear-gradient(120deg,#3fe0a0,#26c6da);border:0}
 
   .smini{display:flex;gap:6px;padding:5px;margin:12px 18px 4px;border:1px solid var(--line);
     border-radius:12px;background:var(--glass)}
@@ -159,6 +155,8 @@
     border-radius:10px;background:var(--glass);padding:12px 14px}
   .tip .t{font:700 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut2);margin-bottom:6px}
   .tip p{margin:0;font-size:13.5px;line-height:1.5;color:#d7dcec}
+  .note{margin-top:10px;font:500 12px var(--sans);line-height:1.5;color:var(--mut2);padding:0 2px}
+  .note b{color:var(--mut)}
   .copy{margin-top:16px;width:100%;border:0;cursor:pointer;border-radius:13px;padding:15px;
     font:700 14px var(--sans);letter-spacing:.04em;color:#0b1022;
     background:linear-gradient(120deg,var(--accent1),var(--accent2));box-shadow:0 12px 28px -14px var(--accent2);
@@ -189,7 +187,7 @@
 
   <div class="wrap">
     <header>
-      <p class="eyebrow">Cofre de acertos</p>
+      <p class="eyebrow">Cofre de acertos · F1 25</p>
       <h1 class="word">APEX<small>F1·25</small></h1>
       <div class="kerb"></div>
       <div class="chip"><span class="dot"></span>Controle · <b>TC + ABS</b> · câmbio manual</div>
@@ -209,7 +207,7 @@
     <div id="list" class="list"></div>
 
     <footer>
-      <b>Jeddah, Miami e Barcelona</b> foram testados a fundo. Os demais são bases sólidas, calibradas pro teu perfil de controle — refine asa e diferencial conforme rodar.<br>
+      As 24 pistas foram pesquisadas uma a uma em fonte de setups de <b>controle</b> do F1 25 (testados em pad). O diferencial de aceleração ativa vem em 10% (entrega suave no controle) — com TC ligado você pode travá-lo mais pra ganhar tração. "Máx" de pressão = topo do slider.<br>
       Funciona offline · feito por Matheus
     </footer>
   </div>
@@ -226,70 +224,80 @@
   <div class="toast" id="toast">Setup copiado ✓</div>
 
 <script>
-/* ---------- helpers to build setups (perfil: controle + TC + ABS + manual) ---------- */
-function D(fw,rw,dOn,dOff,tF,tR,aF,aR,rF,rR,bb,bp,pF,pR){
-  return{fw,rw,diffOn:dOn,diffOff:dOff,camberF:-3.50,camberR:-2.00,toeF:tF,toeR:tR,
-    suspF:41,suspR:3,arbF:aF,arbR:aR,rideF:rF,rideR:rR,brakeBias:bb,brakePressure:bp,tyreF:pF,tyreR:pR};
+/* ===== setups reais por pista (fonte: especialista de setups de controle F1 25) =====
+   D(asaDiant, asaTras, diffAtiva, diffInativa, cambDiant, cambTras, convDiant, convTras,
+     suspDiant, suspTras, barraDiant, barraTras, altDiant, altTras, balanceio%, pressao%, pneuDiant, pneuTras) */
+function D(fw,rw,dOn,dOff,cF,cR,tF,tR,sF,sR,aF,aR,rF,rR,bb,bp,pF,pR){
+  return{fw,rw,diffOn:dOn,diffOff:dOff,camberF:cF,camberR:cR,toeF:tF,toeR:tR,
+    suspF:sF,suspR:sR,arbF:aF,arbR:aR,rideF:rF,rideR:rR,brakeBias:bb,brakePressure:bp,tyreF:pF,tyreR:pR};
 }
-/* chuva: mais asa + traseira mais aberta, diff de inativa mais alto (segura rotação),
-   altura maior, barras mais macias e estáveis, freio mais leve, pressões menores */
+/* chuva (derivada das instruções de molhado da própria fonte, por pista):
+   + asa e bem mais espaçada (traseira ~5 acima da frente), diff de inativa a 65 pra segurar
+   rotação, barras 14/10 estáveis, altura elevada. Pneu/freio e geometria seguem o seco. */
 function W(d){
-  const fw=Math.min(d.fw+6,50), rw=Math.min(fw+4,50);
-  return{fw,rw,diffOn:50,diffOff:65,camberF:-3.50,camberR:-2.00,
-    toeF:d.toeF,toeR:Math.min(+(d.toeR+0.02).toFixed(2),0.18),
-    suspF:41,suspR:3,arbF:10,arbR:6,rideF:d.rideF+4,rideR:Math.min(d.rideR+2,50),
-    brakeBias:53,brakePressure:90,tyreF:+(d.tyreF-2).toFixed(1),tyreR:+(d.tyreR-2).toFixed(1)};
+  const fw=Math.min(d.fw+8,45), rw=Math.min(fw+5,50);
+  return{fw,rw,diffOn:10,diffOff:65,camberF:d.camberF,camberR:d.camberR,toeF:d.toeF,toeR:d.toeR,
+    suspF:d.suspF,suspR:d.suspR,arbF:14,arbR:10,rideF:d.rideF+4,rideR:Math.min(d.rideR+3,50),
+    brakeBias:d.brakeBias,brakePressure:d.brakePressure,tyreF:d.tyreF,tyreR:d.tyreR};
 }
 
-const TIP={
-  jeddah:"Reta é rei, mas o que arruína corrida é bater a asa no muro. Asa traseira acima da dianteira pra estabilidade nas esses do setor 1. Diff de aceleração mais travado entrega tração firme saindo da T27. Pneu macio gasta rápido (~10%/volta).",
-  miami:"Engana: precisa de pouca asa. O perigo é superaquecer a traseira girando na saída das lentas — seja progressivo no acelerador. Diff mais aberto pra suavizar a potência. Fim de semana Sprint: só 1 treino antes do setup travar. Macio é inutilizável em corrida.",
-  barcelona:"Pista de curva, alta sustentação. Quase só dá pra ultrapassar na T1, então quali define tua corrida. O pneu dianteiro-esquerdo é o limite — seja suave. ERS some rápido: guarde pra reta dos boxes. Pra quali, baixe o diff de inativa pra ~40% e ganhe rotação."
-};
-function autoTip(df){
-  return({
-    "Máximo":"Sustentação máxima. Tração e estabilidade nas lentas valem mais que ponta de reta — seja suave e paciente no acelerador.",
-    "Alto":"Alta sustentação. Pista de curva: foco em consistência e no desgaste do pneu dianteiro. Carregue velocidade nas curvas médias.",
-    "Médio":"Sustentação média. Equilíbrio entre reta e curva — cuide da tração na saída das curvas lentas e da temperatura dos pneus.",
-    "Baixo":"Baixa sustentação. Ponta de reta é rei: cuidado com a traseira nas curvas de alta e com a proximidade dos muros."
-  })[df];
-}
-
-/* ---------- calendário F1 25 ---------- */
 const RAW=[
- ["GP da Austrália","Melbourne","🇦🇺", D(22,24,60,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
- ["GP da China","Xangai","🇨🇳", D(20,22,60,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
- ["GP do Japão","Suzuka","🇯🇵", D(26,28,60,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
- ["GP do Bahrein","Sakhir","🇧🇭", D(20,22,65,50,0.00,0.15,12,16,22,49,56,100,28.0,23.0)],
- ["GP da Arábia Saudita","Jeddah","🇸🇦", D(12,14,80,50,0.03,0.13,14,10,23,50,54,100,27.5,22.5), "jeddah"],
- ["GP de Miami","Miami","🇺🇸", D(15,18,50,55,0.05,0.15,14,10,22,49,55,100,28.5,24.0), "miami"],
- ["GP da Emília-Romanha","Ímola","🇮🇹", D(26,28,60,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
- ["GP de Mônaco","Monte Carlo","🇲🇨", D(48,50,55,50,0.05,0.13,14,10,24,50,55,100,28.0,23.0)],
- ["GP da Espanha","Barcelona","🇪🇸", D(32,34,60,50,0.00,0.15,12,16,22,49,55,100,28.5,23.5), "barcelona"],
- ["GP do Canadá","Montreal","🇨🇦", D(16,18,60,50,0.03,0.13,14,10,22,49,56,100,28.0,23.0)],
- ["GP da Áustria","Red Bull Ring","🇦🇹", D(20,22,65,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
- ["GP da Grã-Bretanha","Silverstone","🇬🇧", D(24,26,60,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
- ["GP da Bélgica","Spa-Francorchamps","🇧🇪", D(12,14,60,50,0.00,0.13,12,16,20,47,55,100,28.0,23.0)],
- ["GP da Hungria","Hungaroring","🇭🇺", D(42,44,55,50,0.00,0.15,12,16,23,49,55,100,28.0,23.0)],
- ["GP da Holanda","Zandvoort","🇳🇱", D(32,34,60,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
- ["GP da Itália","Monza","🇮🇹", D(3,4,60,50,0.00,0.08,13,11,19,46,57,100,28.0,23.0)],
- ["GP do Azerbaijão","Baku","🇦🇿", D(8,10,60,50,0.03,0.10,14,10,22,48,55,100,28.0,23.0)],
- ["GP de Singapura","Marina Bay","🇸🇬", D(46,48,55,52,0.05,0.13,14,10,24,50,55,100,28.0,23.0)],
- ["GP dos EUA","Austin · COTA","🇺🇸", D(30,32,60,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
- ["GP do México","Cidade do México","🇲🇽", D(34,36,60,50,0.00,0.15,12,16,23,49,55,100,28.0,23.0)],
- ["GP do Brasil","Interlagos","🇧🇷", D(24,26,60,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
- ["GP de Las Vegas","Las Vegas","🇺🇸", D(5,7,55,52,0.00,0.10,13,11,20,47,55,100,27.0,22.0)],
- ["GP do Catar","Lusail","🇶🇦", D(30,32,60,50,0.00,0.15,12,16,22,49,55,100,28.5,23.5)],
- ["GP de Abu Dhabi","Yas Marina","🇦🇪", D(22,24,60,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
+ ["GP da Austrália","Melbourne","🇦🇺", D(17,18,10,55,-3.50,-2.00,0.00,0.15,41,2,12,16,21,49,55,100,29.5,26.5),
+  "4 zonas de DRS — asa baixa pra não ser ultrapassado nas retas. Cuidado com a T13 (não toque na grama) e capriche na saída da última curva pra ganhar na reta dos boxes."],
+ ["GP da China","Xangai","🇨🇳", D(28,30,10,55,-3.50,-2.00,0.03,0.13,41,1,4,8,22,49,55,100,26.0,22.0),
+  "Reta traseira enorme — asa média pra defender com a AI. Pneus do lado esquerdo sofrem mais. Fim de semana Sprint (só 1 treino antes de travar o setup)."],
+ ["GP do Japão","Suzuka","🇯🇵", D(25,27,10,55,-3.00,-2.00,0.03,0.13,41,3,14,10,22,49,55,100,29.5,26.5),
+  "Asa média pra competir nas retas apesar do setor 1 sinuoso. T1 estreita na largada — segure na 1ª volta pra não bater e danificar a asa."],
+ ["GP do Bahrein","Sakhir","🇧🇭", D(26,28,10,55,-3.50,-2.00,0.03,0.13,41,3,14,10,22,49,55,100,29.0,26.5),
+  "Pista 'rear-limited': a traseira superaquece e a tração piora com o pneu gasto. Seja progressivo no acelerador no fim do stint. 3 DRS."],
+ ["GP da Arábia Saudita","Jeddah","🇸🇦", D(8,10,10,50,-3.50,-2.00,0.03,0.13,41,3,14,10,23,50,55,100,29.5,26.5),
+  "Reta é rei, mas o muro pune. Asa traseira acima da dianteira pra estabilidade nas esses do setor 1. Pneu macio gasta ~10%/volta."],
+ ["GP de Miami","Miami","🇺🇸", D(9,12,10,55,-3.50,-2.00,0.05,0.15,41,3,14,10,22,49,55,100,29.5,26.5),
+  "Pouca asa, mas a traseira superaquece se você girar saindo das lentas — seja suave. Fim de semana Sprint. Macio quase inutilizável em corrida. (Pra mais estabilidade no pneu gasto, dá pra subir a 19/22.)"],
+ ["GP da Emília-Romanha","Ímola","🇮🇹", D(25,27,10,55,-3.50,-2.00,0.05,0.15,41,3,14,10,23,50,55,100,26.0,26.5),
+  "Asa média pra defender na reta longa. Cuidado com cortes de pista na última chicane (punição). A AI é muito rápida nas retas aqui — considere baixar a dificuldade."],
+ ["GP de Mônaco","Monte Carlo","🇲🇨", D(47,50,10,55,-3.50,-2.00,0.00,0.15,39,6,14,10,23,50,55,100,24.0,22.0),
+  "Sobrevivência. Asa máxima, frente 3 cliques abaixo da traseira. Seja suave no acelerador e na direção — não use toda a faixa do analógico."],
+ ["GP da Espanha","Barcelona","🇪🇸", D(28,30,10,50,-3.50,-2.00,0.00,0.15,41,3,12,16,22,49,55,100,29.5,26.5),
+  "Pista de curva — quase só ultrapassa na T1, então a quali decide. Pneu dianteiro-esquerdo é o limite. ERS acaba rápido: guarde pra reta dos boxes."],
+ ["GP do Canadá","Montreal","🇨🇦", D(25,27,10,55,-3.50,-2.00,0.03,0.13,41,3,4,8,22,49,55,100,26.0,26.5),
+  "Retas + chicanes (3 DRS). A tração fica difícil no pneu gasto, por isso barras bem macias (4/8). Cuidado com o corte na chicane final. (Se sofrer demais no fim do stint, suba a asa pra 38/40.)"],
+ ["GP da Áustria","Red Bull Ring","🇦🇹", D(16,18,10,55,-3.50,-2.00,0.03,0.13,41,3,12,16,22,49,55,100,28.0,25.0),
+  "Metade da volta é DRS — asa baixa. Tração é razoável aqui. Pra corridas de 50%, dá pra usar barras 14/10 pra mais estabilidade no fim do stint."],
+ ["GP da Grã-Bretanha","Silverstone","🇬🇧", D(28,30,10,55,-3.50,-2.00,0.03,0.13,41,3,14,10,22,49,55,100,29.5,26.5),
+  "Asa um pouco mais alta pela estabilidade no pneu gasto nos setores 1 e 3. Desgaste e temperatura altíssimos (pneus do lado esquerdo)."],
+ ["GP da Bélgica","Spa-Francorchamps","🇧🇪", D(0,2,10,55,-3.50,-2.00,0.00,0.15,41,3,14,10,22,49,55,100,29.5,26.5),
+  "Setores 1 e 3 quase tudo acelerador — asa quase zero pela reta. Toe traseiro extra pra estabilidade na chicane final e em Eau Rouge."],
+ ["GP da Hungria","Hungaroring","🇭🇺", D(42,44,10,55,-2.50,-2.00,0.00,0.15,41,3,14,10,22,49,55,100,29.5,26.5),
+  "Apertada e sinuosa — quase impossível ultrapassar; quali e estratégia decidem. Alta sustentação. Macio superaquece, ruim de corrida."],
+ ["GP da Holanda","Zandvoort","🇳🇱", D(34,36,10,55,-2.50,-2.00,0.00,0.15,41,3,14,10,22,49,53,100,28.5,25.5),
+  "Alta (não máxima) sustentação. Pneus do lado esquerdo sofrem muito mais — os do lado direito precisam de pressão menor pra aquecer."],
+ ["GP da Itália","Monza","🇮🇹", D(0,3,10,50,-2.50,-2.00,0.00,0.13,41,3,14,10,22,49,55,100,29.5,26.5),
+  "Sustentação mínima — reta é tudo. Monte peças de motor frescas. Frenagens pesadas nas chicanes. Toe traseiro extra pra estabilidade."],
+ ["GP do Azerbaijão","Baku","🇦🇿", D(7,10,10,55,-3.50,-2.00,0.05,0.15,41,3,14,10,22,49,55,100,27.0,26.5),
+  "Reta de 2 km — asa baixa. Setor do 'castelo' apertado, fácil bater no muro. Espaçamento de 3 cliques pra tração estável."],
+ ["GP de Singapura","Marina Bay","🇸🇬", D(42,44,10,55,-3.50,-2.00,0.03,0.13,41,3,14,10,23,50,53,100,26.0,26.5),
+  "Layout nova: 2 retas e 4 DRS — alta (não máxima) sustentação. Traseira-direita superaquece. Pista quente: gerencie temperatura."],
+ ["GP dos EUA","Austin · COTA","🇺🇸", D(40,42,10,55,-3.50,-2.00,0.00,0.15,41,3,14,10,22,49,55,100,29.5,26.5),
+  "Alta sustentação compensa muito aqui (o especialista chama de 'slam dunk'): mais fácil no pneu gasto e pra seguir carros. Traseira superaquece. Sprint."],
+ ["GP do México","Cidade do México","🇲🇽", D(28,31,10,55,-3.50,-2.00,0.03,0.13,41,3,14,10,22,49,55,100,29.5,26.5),
+  "Ar rarefeito (altitude). Asa média-alta (28/31); dá pra ir a 38/41 pela estabilidade no pneu gasto, mas fica vulnerável na reta. Tração difícil com pneu gasto."],
+ ["GP do Brasil","Interlagos","🇧🇷", D(25,27,10,55,-3.50,-2.00,0.03,0.13,41,3,14,10,22,49,53,100,29.5,26.5),
+  "Muito acelerador — asa média. Traseira-direita superaquece. Sprint. Estabilidade e consistência ganham posições quando o pneu dos outros cai."],
+ ["GP de Las Vegas","Las Vegas","🇺🇸", D(5,8,10,55,-3.50,-2.00,0.03,0.13,41,3,14,10,22,49,55,100,28.0,25.0),
+  "Strip enorme — asa baixíssima. Pista fria e de baixo grip, a traseira escorrega; muito cuidado na chicane esquerda-direita-esquerda final."],
+ ["GP do Catar","Lusail","🇶🇦", D(42,44,10,45,-3.50,-2.00,0.03,0.13,41,3,12,16,22,49,53,100,29.5,26.5),
+  "Alta sustentação, mas a tração é boa (diff de inativa mais baixo, 45). Curvas de alta castigam o pneu. Duro em temperatura, desgaste, ERS e combustível. Sprint."],
+ ["GP de Abu Dhabi","Yas Marina","🇦🇪", D(28,30,10,55,-3.50,-2.00,0.03,0.13,41,3,14,10,22,49,55,100,29.5,26.5),
+  "Média-alta sustentação; 28/30 ultrapassa melhor, 38/40 é mais estável no pneu gasto. Traseira-direita superaquece. Macio dura poucas voltas."],
 ];
 
-function dfLabel(rw){ return rw<=18?"Baixo":rw<=30?"Médio":rw<=40?"Alto":"Máximo"; }
+function dfLabel(rw){ return rw<=18?"Baixo":rw<=30?"Médio":rw<=41?"Alto":"Máximo"; }
 
-const TRACKS = RAW.map((r,i)=>{
-  const dry=r[3], key=r[4]||null, df=dfLabel(dry.rw);
-  return{ round:i+1, gp:r[0], circuit:r[1], flag:r[2], tested:!!key,
-          df, tip:key?TIP[key]:autoTip(df), dry, wet:W(dry) };
-});
+const TRACKS = RAW.map((r,i)=>({
+  round:i+1, gp:r[0], circuit:r[1], flag:r[2], df:dfLabel(r[3].rw),
+  tip:r[4], dry:r[3], wet:W(r[3])
+}));
 
 /* ---------- state ---------- */
 let mode="dry", openIdx=null;
@@ -310,17 +318,16 @@ function render(){
   if(!items.length){ list.innerHTML='<div class="empty">Nenhum GP encontrado.</div>'; return; }
   list.innerHTML=items.map(t=>{
     const pct=Math.round(t.dry.rw/50*100);
-    const test=t.tested?'<span class="badge-test">✓ testado</span>':'';
     return `<button class="row" onclick="openSheet(${t.round-1})">
       <span class="rnd">R${String(t.round).padStart(2,"0")}</span>
       <span class="flag">${t.flag}</span>
       <span class="meta"><h3>${t.gp}</h3><p>${t.circuit}</p></span>
-      <span class="df">${test}<span class="bar"><i style="width:${pct}%"></i></span><span class="lab">${t.df}</span></span>
+      <span class="df"><span class="bar"><i style="width:${pct}%"></i></span><span class="lab">${t.df}</span></span>
     </button>`;
   }).join("");
 }
 
-/* ---------- setup -> sections ---------- */
+/* ---------- setup -> seções (ordem do menu F1 25) ---------- */
 function sections(s){
   const pct=v=>`${v}<em>%</em>`, deg=v=>`${v.toFixed(2)}<em>°</em>`, psi=v=>`${v.toFixed(1)}<em> psi</em>`;
   return [
@@ -345,7 +352,6 @@ function fillSheet(i){
     <div class="tags">
       <span class="tag df-tag">Sustentação ${t.df}</span>
       <span class="tag">${condTag}</span>
-      ${t.tested?'<span class="tag test">✓ testado</span>':''}
     </div>`;
   document.getElementById("smini").innerHTML=`
     <button class="${mode==='dry'?'on':''}" onclick="setMode('dry')">☀️ Seca</button>
@@ -354,9 +360,12 @@ function fillSheet(i){
     <div class="sec"><h4>${title}<span class="ln"></span></h4>
       <div class="panel">${rows.map(([k,v])=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`).join("")}</div>
     </div>`).join("");
+  const tipBlock = (mode==='wet')
+    ? `<div class="tip"><div class="t">Nota · chuva</div><p>Acerto de chuva: mais asa e bem mais espaçada (traseira ~5 acima da frente) pra tração, diferencial de inativa a 65% pra segurar a rotação, barras 14/10 e altura elevada. Seja muito suave e progressivo no acelerador.</p></div>`
+    : `<div class="tip"><div class="t">Notas da pista</div><p>${t.tip}</p></div>`
+      + `<p class="note"><b>⚙️ Diferencial:</b> a aceleração ativa vem em 10% (entrega suave no controle). Com TC ligado, pode subir pra ~50–70% se quiser mais tração na saída das curvas.</p>`;
   document.getElementById("sbody").innerHTML=
-    secHtml+
-    `<div class="tip"><div class="t">${mode==='wet'?'Nota · chuva':'Notas da pista'}</div><p>${mode==='wet'?'Acerto de chuva: mais asa e traseira mais aberta pra tração, diferencial de inativa mais alto pra segurar a rotação, altura elevada e freio mais leve. Seja muito suave no acelerador.':t.tip}</p></div>`+
+    secHtml + tipBlock +
     `<button class="copy" onclick="copySetup(${i})">📋 Copiar setup</button>`;
 }
 
@@ -374,7 +383,7 @@ function closeSheet(){
   document.body.style.overflow="";
 }
 
-/* ---------- copy ---------- */
+/* ---------- copiar ---------- */
 function plain(s){
   const p=v=>v+"%", d=v=>v.toFixed(2)+"°", t=v=>v.toFixed(1)+" psi";
   return [
