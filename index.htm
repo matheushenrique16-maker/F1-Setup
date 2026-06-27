@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1022" />
+<title>APEX · Setups F1 25</title>
+<style>
+  :root{
+    --bg0:#0b1022; --bg1:#140f2e; --bg2:#0a1a26;
+    --ink:#f2f4fb; --mut:#9aa3bd; --mut2:#6b7494;
+    --line:rgba(255,255,255,.10);
+    --glass:rgba(255,255,255,.055);
+    --glass2:rgba(255,255,255,.085);
+    --accent1:#ff9a3d; --accent2:#ff3b3b;        /* dry default */
+    --shadow:0 18px 50px -22px rgba(0,0,0,.85);
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  body.mode-wet{ --accent1:#3fd6ff; --accent2:#4d7cff; }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--sans); color:var(--ink);
+    background:linear-gradient(165deg,var(--bg0),var(--bg1) 45%,var(--bg2));
+    min-height:100vh; -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  /* ---------- atmosphere (aurora) ---------- */
+  .bg{position:fixed; inset:0; z-index:-2; overflow:hidden}
+  .bg .layer{position:absolute; inset:-20%; transition:opacity .8s ease}
+  body.mode-dry .warm{opacity:1} body.mode-dry .cool{opacity:0}
+  body.mode-wet .warm{opacity:0} body.mode-wet .cool{opacity:1}
+  .blob{position:absolute; border-radius:50%; filter:blur(70px); opacity:.55; mix-blend-mode:screen}
+  .b1{width:60vw;height:60vw; left:-10vw; top:-8vh; animation:drift1 26s ease-in-out infinite}
+  .b2{width:55vw;height:55vw; right:-12vw; top:18vh; animation:drift2 31s ease-in-out infinite}
+  .b3{width:50vw;height:50vw; left:8vw; bottom:-18vh; animation:drift3 29s ease-in-out infinite}
+  .warm .b1{background:radial-gradient(circle,#ff7a2b,transparent 62%)}
+  .warm .b2{background:radial-gradient(circle,#ff2e63,transparent 62%)}
+  .warm .b3{background:radial-gradient(circle,#7b4bff,transparent 64%)}
+  .cool .b1{background:radial-gradient(circle,#27b6ff,transparent 62%)}
+  .cool .b2{background:radial-gradient(circle,#4d6dff,transparent 62%)}
+  .cool .b3{background:radial-gradient(circle,#16d0c4,transparent 64%)}
+  /* fine grid texture */
+  .bg::after{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:46px 46px; mask-image:radial-gradient(circle at 50% 30%,#000,transparent 90%)}
+  @keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,4vh) scale(1.12)}}
+  @keyframes drift2{0%,100%{transform:translate(0,0) scale(1.05)}50%{transform:translate(-5vw,5vh) scale(.92)}}
+  @keyframes drift3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(4vw,-5vh) scale(1.1)}}
+
+  .wrap{max-width:600px; margin:0 auto; padding:0 16px 64px;
+    padding-top:calc(env(safe-area-inset-top) + 26px)}
+
+  /* ---------- header ---------- */
+  header{margin-bottom:18px}
+  .word{font-size:40px; font-weight:800; letter-spacing:.16em; line-height:1; margin:0;
+    background:linear-gradient(100deg,var(--accent1),var(--accent2));
+    -webkit-background-clip:text; background-clip:text; color:transparent; transition:.4s}
+  .word small{font:600 12px/1 var(--mono); letter-spacing:.32em; color:var(--mut);
+    -webkit-text-fill-color:var(--mut); display:inline-block; margin-left:6px; vertical-align:super}
+  .kerb{height:4px;border-radius:3px;margin:12px 0 10px;
+    background:repeating-linear-gradient(135deg,var(--accent2) 0 9px,#fff 9px 18px);opacity:.85}
+  .eyebrow{font:600 11px/1 var(--mono); letter-spacing:.28em; color:var(--mut2); text-transform:uppercase}
+  .chip{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:7px 12px;
+    border:1px solid var(--line);border-radius:999px;background:var(--glass);
+    font:600 12px var(--mono);color:var(--mut);backdrop-filter:blur(8px)}
+  .chip b{color:var(--ink);font-weight:700}
+  .dot{width:6px;height:6px;border-radius:50%;background:linear-gradient(var(--accent1),var(--accent2))}
+
+  /* ---------- controls ---------- */
+  .controls{position:sticky; top:0; z-index:20; padding:12px 0 10px; margin-bottom:6px;
+    background:linear-gradient(to bottom,var(--bg0) 60%,transparent)}
+  .seg{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:14px;
+    background:var(--glass);backdrop-filter:blur(10px)}
+  .seg button{flex:1;border:0;cursor:pointer;border-radius:10px;padding:11px 8px;
+    font:700 13px var(--sans);letter-spacing:.06em;color:var(--mut);background:transparent;
+    display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+  .seg button .ic{font-size:15px}
+  .seg button.on{color:#0b1022;background:linear-gradient(120deg,var(--accent1),var(--accent2));
+    box-shadow:0 8px 22px -10px var(--accent2)}
+  .search{margin-top:10px;position:relative}
+  .search input{width:100%;border:1px solid var(--line);border-radius:13px;
+    background:var(--glass);color:var(--ink);padding:13px 14px 13px 40px;
+    font:500 15px var(--sans);outline:none;backdrop-filter:blur(10px)}
+  .search input::placeholder{color:var(--mut2)}
+  .search input:focus{border-color:color-mix(in srgb,var(--accent1) 60%,transparent)}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--mut2);fill:none}
+
+  /* ---------- track list ---------- */
+  .list{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+  .row{display:flex;align-items:center;gap:13px;width:100%;text-align:left;cursor:pointer;
+    border:1px solid var(--line);border-radius:16px;padding:13px 14px;
+    background:var(--glass);backdrop-filter:blur(9px);transition:transform .12s,border-color .2s,background .2s}
+  .row:hover{background:var(--glass2);border-color:color-mix(in srgb,var(--accent1) 35%,var(--line))}
+  .row:active{transform:scale(.985)}
+  .rnd{font:700 12px var(--mono);color:var(--mut2);min-width:30px}
+  .flag{font-size:25px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+  .meta{flex:1;min-width:0}
+  .meta h3{margin:0;font-size:15.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meta p{margin:2px 0 0;font:500 12.5px var(--sans);color:var(--mut)}
+  .df{display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:56px}
+  .df .bar{width:48px;height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+  .df .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent1),var(--accent2))}
+  .df .lab{font:600 9.5px var(--mono);letter-spacing:.12em;color:var(--mut2);text-transform:uppercase}
+  .badge-test{font:700 8.5px var(--mono);letter-spacing:.1em;color:#0b1022;background:linear-gradient(120deg,#3fe0a0,#26c6da);
+    padding:2px 6px;border-radius:6px;white-space:nowrap}
+  .empty{text-align:center;color:var(--mut2);padding:40px 10px;font-size:14px}
+
+  /* ---------- sheet ---------- */
+  .scrim{position:fixed;inset:0;z-index:40;background:rgba(4,6,14,.6);backdrop-filter:blur(3px);
+    opacity:0;pointer-events:none;transition:opacity .28s}
+  .scrim.show{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:600px;margin:0 auto;
+    max-height:92vh;display:flex;flex-direction:column;
+    background:linear-gradient(180deg,rgba(24,22,46,.96),rgba(12,12,26,.98));
+    border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;
+    box-shadow:var(--shadow);transform:translateY(102%);transition:transform .32s cubic-bezier(.22,1,.36,1);
+    padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
+  .sheet.show{transform:translateY(0)}
+  .sheet .kerb{margin:0;border-radius:22px 22px 0 0;height:5px}
+  .grab{width:40px;height:4px;border-radius:3px;background:rgba(255,255,255,.25);margin:10px auto 4px}
+  .shead{padding:6px 18px 14px;border-bottom:1px solid var(--line)}
+  .shead-top{display:flex;align-items:center;gap:12px}
+  .shead-top .flag{font-size:30px}
+  .shead-top .x{margin-left:auto;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;
+    background:var(--glass);color:var(--ink);font-size:18px;cursor:pointer;line-height:1}
+  .shead h2{margin:0;font-size:20px;font-weight:800;letter-spacing:.01em}
+  .shead .sub{margin:2px 0 0;font:500 13px var(--sans);color:var(--mut)}
+  .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+  .tag{font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);
+    border:1px solid var(--line);background:var(--glass);padding:4px 9px;border-radius:7px}
+  .tag.df-tag{color:var(--ink);border-color:color-mix(in srgb,var(--accent1) 45%,var(--line))}
+  .tag.test{color:#0b1022;background:linear-gradient(120deg,#3fe0a0,#26c6da);border:0}
+
+  .smini{display:flex;gap:6px;padding:5px;margin:12px 18px 4px;border:1px solid var(--line);
+    border-radius:12px;background:var(--glass)}
+  .smini button{flex:1;border:0;cursor:pointer;border-radius:8px;padding:9px;font:700 12px var(--sans);
+    letter-spacing:.05em;color:var(--mut);background:transparent;display:flex;align-items:center;justify-content:center;gap:6px;transition:.2s}
+  .smini button.on{color:#0b1022;background:linear-gradient(120deg,var(--accent1),var(--accent2))}
+
+  .sbody{overflow-y:auto;padding:6px 18px 18px;-webkit-overflow-scrolling:touch}
+  .sec{margin-top:14px}
+  .sec h4{display:flex;align-items:center;gap:9px;margin:0 0 9px;font:700 11px var(--mono);
+    letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+  .sec h4::before{content:"";width:7px;height:7px;border-radius:2px;background:linear-gradient(var(--accent1),var(--accent2))}
+  .sec h4 .ln{flex:1;height:1px;background:var(--line)}
+  .panel{border:1px solid var(--line);border-radius:14px;background:var(--glass);overflow:hidden}
+  .kv{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px}
+  .kv+.kv{border-top:1px solid rgba(255,255,255,.055)}
+  .kv span{font:500 13.5px var(--sans);color:var(--mut);line-height:1.3}
+  .kv b{font:700 16px var(--mono);color:var(--ink);letter-spacing:.02em;white-space:nowrap}
+  .kv b em{font-style:normal;color:var(--mut2);font-size:12px;font-weight:600;margin-left:2px}
+
+  .tip{margin-top:16px;border:1px solid var(--line);border-left:3px solid var(--accent1);
+    border-radius:10px;background:var(--glass);padding:12px 14px}
+  .tip .t{font:700 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut2);margin-bottom:6px}
+  .tip p{margin:0;font-size:13.5px;line-height:1.5;color:#d7dcec}
+  .copy{margin-top:16px;width:100%;border:0;cursor:pointer;border-radius:13px;padding:15px;
+    font:700 14px var(--sans);letter-spacing:.04em;color:#0b1022;
+    background:linear-gradient(120deg,var(--accent1),var(--accent2));box-shadow:0 12px 28px -14px var(--accent2);
+    display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .12s}
+  .copy:active{transform:scale(.98)}
+
+  footer{margin-top:26px;text-align:center;font:500 11.5px/1.7 var(--sans);color:var(--mut2)}
+  footer b{color:var(--mut)}
+
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:60;
+    background:rgba(20,18,40,.96);border:1px solid var(--line);color:var(--ink);
+    padding:12px 20px;border-radius:12px;font:600 13px var(--sans);box-shadow:var(--shadow);
+    opacity:0;pointer-events:none;transition:.3s}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  :focus-visible{outline:2px solid var(--accent1);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){
+    .blob{animation:none!important}
+    *{transition-duration:.001ms!important}
+  }
+</style>
+</head>
+<body class="mode-dry">
+  <div class="bg" aria-hidden="true">
+    <div class="layer warm"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+    <div class="layer cool"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">Cofre de acertos</p>
+      <h1 class="word">APEX<small>F1·25</small></h1>
+      <div class="kerb"></div>
+      <div class="chip"><span class="dot"></span>Controle · <b>TC + ABS</b> · câmbio manual</div>
+    </header>
+
+    <div class="controls">
+      <div class="seg" role="tablist" aria-label="Condição da pista">
+        <button id="mDry" class="on" onclick="setMode('dry')"><span class="ic">☀️</span>Pista seca</button>
+        <button id="mWet" onclick="setMode('wet')"><span class="ic">🌧️</span>Chuva</button>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+        <input id="q" type="search" inputmode="search" placeholder="Buscar GP ou circuito…" oninput="render()" autocomplete="off" />
+      </div>
+    </div>
+
+    <div id="list" class="list"></div>
+
+    <footer>
+      <b>Jeddah, Miami e Barcelona</b> foram testados a fundo. Os demais são bases sólidas, calibradas pro teu perfil de controle — refine asa e diferencial conforme rodar.<br>
+      Funciona offline · feito por Matheus
+    </footer>
+  </div>
+
+  <div class="scrim" id="scrim" onclick="closeSheet()"></div>
+  <aside class="sheet" id="sheet" role="dialog" aria-modal="true">
+    <div class="kerb"></div>
+    <div class="grab"></div>
+    <div class="shead" id="shead"></div>
+    <div class="smini" id="smini"></div>
+    <div class="sbody" id="sbody"></div>
+  </aside>
+
+  <div class="toast" id="toast">Setup copiado ✓</div>
+
+<script>
+/* ---------- helpers to build setups (perfil: controle + TC + ABS + manual) ---------- */
+function D(fw,rw,dOn,dOff,tF,tR,aF,aR,rF,rR,bb,bp,pF,pR){
+  return{fw,rw,diffOn:dOn,diffOff:dOff,camberF:-3.50,camberR:-2.00,toeF:tF,toeR:tR,
+    suspF:41,suspR:3,arbF:aF,arbR:aR,rideF:rF,rideR:rR,brakeBias:bb,brakePressure:bp,tyreF:pF,tyreR:pR};
+}
+/* chuva: mais asa + traseira mais aberta, diff de inativa mais alto (segura rotação),
+   altura maior, barras mais macias e estáveis, freio mais leve, pressões menores */
+function W(d){
+  const fw=Math.min(d.fw+6,50), rw=Math.min(fw+4,50);
+  return{fw,rw,diffOn:50,diffOff:65,camberF:-3.50,camberR:-2.00,
+    toeF:d.toeF,toeR:Math.min(+(d.toeR+0.02).toFixed(2),0.18),
+    suspF:41,suspR:3,arbF:10,arbR:6,rideF:d.rideF+4,rideR:Math.min(d.rideR+2,50),
+    brakeBias:53,brakePressure:90,tyreF:+(d.tyreF-2).toFixed(1),tyreR:+(d.tyreR-2).toFixed(1)};
+}
+
+const TIP={
+  jeddah:"Reta é rei, mas o que arruína corrida é bater a asa no muro. Asa traseira acima da dianteira pra estabilidade nas esses do setor 1. Diff de aceleração mais travado entrega tração firme saindo da T27. Pneu macio gasta rápido (~10%/volta).",
+  miami:"Engana: precisa de pouca asa. O perigo é superaquecer a traseira girando na saída das lentas — seja progressivo no acelerador. Diff mais aberto pra suavizar a potência. Fim de semana Sprint: só 1 treino antes do setup travar. Macio é inutilizável em corrida.",
+  barcelona:"Pista de curva, alta sustentação. Quase só dá pra ultrapassar na T1, então quali define tua corrida. O pneu dianteiro-esquerdo é o limite — seja suave. ERS some rápido: guarde pra reta dos boxes. Pra quali, baixe o diff de inativa pra ~40% e ganhe rotação."
+};
+function autoTip(df){
+  return({
+    "Máximo":"Sustentação máxima. Tração e estabilidade nas lentas valem mais que ponta de reta — seja suave e paciente no acelerador.",
+    "Alto":"Alta sustentação. Pista de curva: foco em consistência e no desgaste do pneu dianteiro. Carregue velocidade nas curvas médias.",
+    "Médio":"Sustentação média. Equilíbrio entre reta e curva — cuide da tração na saída das curvas lentas e da temperatura dos pneus.",
+    "Baixo":"Baixa sustentação. Ponta de reta é rei: cuidado com a traseira nas curvas de alta e com a proximidade dos muros."
+  })[df];
+}
+
+/* ---------- calendário F1 25 ---------- */
+const RAW=[
+ ["GP da Austrália","Melbourne","🇦🇺", D(22,24,60,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
+ ["GP da China","Xangai","🇨🇳", D(20,22,60,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
+ ["GP do Japão","Suzuka","🇯🇵", D(26,28,60,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
+ ["GP do Bahrein","Sakhir","🇧🇭", D(20,22,65,50,0.00,0.15,12,16,22,49,56,100,28.0,23.0)],
+ ["GP da Arábia Saudita","Jeddah","🇸🇦", D(12,14,80,50,0.03,0.13,14,10,23,50,54,100,27.5,22.5), "jeddah"],
+ ["GP de Miami","Miami","🇺🇸", D(15,18,50,55,0.05,0.15,14,10,22,49,55,100,28.5,24.0), "miami"],
+ ["GP da Emília-Romanha","Ímola","🇮🇹", D(26,28,60,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
+ ["GP de Mônaco","Monte Carlo","🇲🇨", D(48,50,55,50,0.05,0.13,14,10,24,50,55,100,28.0,23.0)],
+ ["GP da Espanha","Barcelona","🇪🇸", D(32,34,60,50,0.00,0.15,12,16,22,49,55,100,28.5,23.5), "barcelona"],
+ ["GP do Canadá","Montreal","🇨🇦", D(16,18,60,50,0.03,0.13,14,10,22,49,56,100,28.0,23.0)],
+ ["GP da Áustria","Red Bull Ring","🇦🇹", D(20,22,65,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
+ ["GP da Grã-Bretanha","Silverstone","🇬🇧", D(24,26,60,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
+ ["GP da Bélgica","Spa-Francorchamps","🇧🇪", D(12,14,60,50,0.00,0.13,12,16,20,47,55,100,28.0,23.0)],
+ ["GP da Hungria","Hungaroring","🇭🇺", D(42,44,55,50,0.00,0.15,12,16,23,49,55,100,28.0,23.0)],
+ ["GP da Holanda","Zandvoort","🇳🇱", D(32,34,60,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
+ ["GP da Itália","Monza","🇮🇹", D(3,4,60,50,0.00,0.08,13,11,19,46,57,100,28.0,23.0)],
+ ["GP do Azerbaijão","Baku","🇦🇿", D(8,10,60,50,0.03,0.10,14,10,22,48,55,100,28.0,23.0)],
+ ["GP de Singapura","Marina Bay","🇸🇬", D(46,48,55,52,0.05,0.13,14,10,24,50,55,100,28.0,23.0)],
+ ["GP dos EUA","Austin · COTA","🇺🇸", D(30,32,60,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
+ ["GP do México","Cidade do México","🇲🇽", D(34,36,60,50,0.00,0.15,12,16,23,49,55,100,28.0,23.0)],
+ ["GP do Brasil","Interlagos","🇧🇷", D(24,26,60,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
+ ["GP de Las Vegas","Las Vegas","🇺🇸", D(5,7,55,52,0.00,0.10,13,11,20,47,55,100,27.0,22.0)],
+ ["GP do Catar","Lusail","🇶🇦", D(30,32,60,50,0.00,0.15,12,16,22,49,55,100,28.5,23.5)],
+ ["GP de Abu Dhabi","Yas Marina","🇦🇪", D(22,24,60,50,0.00,0.15,12,16,22,49,55,100,28.0,23.0)],
+];
+
+function dfLabel(rw){ return rw<=18?"Baixo":rw<=30?"Médio":rw<=40?"Alto":"Máximo"; }
+
+const TRACKS = RAW.map((r,i)=>{
+  const dry=r[3], key=r[4]||null, df=dfLabel(dry.rw);
+  return{ round:i+1, gp:r[0], circuit:r[1], flag:r[2], tested:!!key,
+          df, tip:key?TIP[key]:autoTip(df), dry, wet:W(dry) };
+});
+
+/* ---------- state ---------- */
+let mode="dry", openIdx=null;
+
+function setMode(m){
+  mode=m;
+  document.body.classList.toggle("mode-wet",m==="wet");
+  document.body.classList.toggle("mode-dry",m==="dry");
+  mDry.classList.toggle("on",m==="dry"); mWet.classList.toggle("on",m==="wet");
+  if(openIdx!==null) fillSheet(openIdx);
+}
+
+/* ---------- render list ---------- */
+function render(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  const list=document.getElementById("list");
+  const items=TRACKS.filter(t=> !q || t.gp.toLowerCase().includes(q) || t.circuit.toLowerCase().includes(q));
+  if(!items.length){ list.innerHTML='<div class="empty">Nenhum GP encontrado.</div>'; return; }
+  list.innerHTML=items.map(t=>{
+    const pct=Math.round(t.dry.rw/50*100);
+    const test=t.tested?'<span class="badge-test">✓ testado</span>':'';
+    return `<button class="row" onclick="openSheet(${t.round-1})">
+      <span class="rnd">R${String(t.round).padStart(2,"0")}</span>
+      <span class="flag">${t.flag}</span>
+      <span class="meta"><h3>${t.gp}</h3><p>${t.circuit}</p></span>
+      <span class="df">${test}<span class="bar"><i style="width:${pct}%"></i></span><span class="lab">${t.df}</span></span>
+    </button>`;
+  }).join("");
+}
+
+/* ---------- setup -> sections ---------- */
+function sections(s){
+  const pct=v=>`${v}<em>%</em>`, deg=v=>`${v.toFixed(2)}<em>°</em>`, psi=v=>`${v.toFixed(1)}<em> psi</em>`;
+  return [
+    ["Aerodinâmica",[["Asa dianteira",s.fw],["Asa traseira",s.rw]]],
+    ["Transmissão",[["Diferencial — aceleração ativa",pct(s.diffOn)],["Diferencial — aceleração inativa",pct(s.diffOff)]]],
+    ["Geometria da suspensão",[["Cambagem dianteira",deg(s.camberF)],["Cambagem traseira",deg(s.camberR)],["Convergência dianteira",deg(s.toeF)],["Convergência traseira",deg(s.toeR)]]],
+    ["Suspensão",[["Suspensão dianteira",s.suspF],["Suspensão traseira",s.suspR],["Barra estabiliz. dianteira",s.arbF],["Barra estabiliz. traseira",s.arbR],["Altura dianteira",s.rideF],["Altura traseira",s.rideR]]],
+    ["Freios",[["Balanceamento do freio dianteiro",pct(s.brakeBias)],["Pressão dos freios",pct(s.brakePressure)]]],
+    ["Pneus",[["Pressão dianteira",psi(s.tyreF)],["Pressão traseira",psi(s.tyreR)]]],
+  ];
+}
+
+function fillSheet(i){
+  const t=TRACKS[i], s=(mode==="wet")?t.wet:t.dry;
+  const condTag=(mode==="wet")?'🌧️ Chuva':'☀️ Pista seca';
+  document.getElementById("shead").innerHTML=`
+    <div class="shead-top">
+      <span class="flag">${t.flag}</span>
+      <div><h2>${t.gp}</h2><p class="sub">${t.circuit} · Rodada ${t.round}</p></div>
+      <button class="x" onclick="closeSheet()" aria-label="Fechar">×</button>
+    </div>
+    <div class="tags">
+      <span class="tag df-tag">Sustentação ${t.df}</span>
+      <span class="tag">${condTag}</span>
+      ${t.tested?'<span class="tag test">✓ testado</span>':''}
+    </div>`;
+  document.getElementById("smini").innerHTML=`
+    <button class="${mode==='dry'?'on':''}" onclick="setMode('dry')">☀️ Seca</button>
+    <button class="${mode==='wet'?'on':''}" onclick="setMode('wet')">🌧️ Chuva</button>`;
+  const secHtml=sections(s).map(([title,rows])=>`
+    <div class="sec"><h4>${title}<span class="ln"></span></h4>
+      <div class="panel">${rows.map(([k,v])=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`).join("")}</div>
+    </div>`).join("");
+  document.getElementById("sbody").innerHTML=
+    secHtml+
+    `<div class="tip"><div class="t">${mode==='wet'?'Nota · chuva':'Notas da pista'}</div><p>${mode==='wet'?'Acerto de chuva: mais asa e traseira mais aberta pra tração, diferencial de inativa mais alto pra segurar a rotação, altura elevada e freio mais leve. Seja muito suave no acelerador.':t.tip}</p></div>`+
+    `<button class="copy" onclick="copySetup(${i})">📋 Copiar setup</button>`;
+}
+
+function openSheet(i){
+  openIdx=i; fillSheet(i);
+  document.getElementById("scrim").classList.add("show");
+  document.getElementById("sheet").classList.add("show");
+  document.getElementById("sbody").scrollTop=0;
+  document.body.style.overflow="hidden";
+}
+function closeSheet(){
+  openIdx=null;
+  document.getElementById("scrim").classList.remove("show");
+  document.getElementById("sheet").classList.remove("show");
+  document.body.style.overflow="";
+}
+
+/* ---------- copy ---------- */
+function plain(s){
+  const p=v=>v+"%", d=v=>v.toFixed(2)+"°", t=v=>v.toFixed(1)+" psi";
+  return [
+   "AERODINÂMICA",
+   "  Asa dianteira: "+s.fw,
+   "  Asa traseira: "+s.rw,
+   "TRANSMISSÃO",
+   "  Diferencial aceleração ativa: "+p(s.diffOn),
+   "  Diferencial aceleração inativa: "+p(s.diffOff),
+   "GEOMETRIA DA SUSPENSÃO",
+   "  Cambagem dianteira: "+d(s.camberF),
+   "  Cambagem traseira: "+d(s.camberR),
+   "  Convergência dianteira: "+d(s.toeF),
+   "  Convergência traseira: "+d(s.toeR),
+   "SUSPENSÃO",
+   "  Suspensão dianteira: "+s.suspF,
+   "  Suspensão traseira: "+s.suspR,
+   "  Barra estabilizadora dianteira: "+s.arbF,
+   "  Barra estabilizadora traseira: "+s.arbR,
+   "  Altura dianteira: "+s.rideF,
+   "  Altura traseira: "+s.rideR,
+   "FREIOS",
+   "  Balanceamento do freio dianteiro: "+p(s.brakeBias),
+   "  Pressão dos freios: "+p(s.brakePressure),
+   "PNEUS",
+   "  Pressão dianteira: "+t(s.tyreF),
+   "  Pressão traseira: "+t(s.tyreR),
+  ].join("\n");
+}
+function copySetup(i){
+  const t=TRACKS[i], s=(mode==="wet")?t.wet:t.dry;
+  const head=`${t.gp} — ${t.circuit}\nF1 25 · ${(mode==="wet")?"CHUVA":"PISTA SECA"} · Controle (TC + ABS, câmbio manual)\n\n`;
+  const txt=head+plain(s);
+  const done=()=>{const el=document.getElementById("toast");el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1600);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallback(txt,done));}
+  else fallback(txt,done);
+}
+function fallback(txt,done){
+  const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);done();
+}
+
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
+render();
+</script>
+</body>
+</html>
