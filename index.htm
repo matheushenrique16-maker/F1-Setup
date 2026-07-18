@@ -1,433 +1,574 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0b1022" />
-<title>APEX · Setups F1 25</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>APEX · Setups F1 26</title>
+<meta name="description" content="Setups de pista seca para todos os GPs do F1 26 (2026 Season Pack). Corrida e classificação.">
+<meta name="theme-color" content="#0B0D10">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="APEX">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg0:#0b1022; --bg1:#140f2e; --bg2:#0a1a26;
-    --ink:#f2f4fb; --mut:#9aa3bd; --mut2:#6b7494;
-    --line:rgba(255,255,255,.10);
-    --glass:rgba(255,255,255,.055);
-    --glass2:rgba(255,255,255,.085);
-    --accent1:#ff9a3d; --accent2:#ff3b3b;        /* dry default */
-    --shadow:0 18px 50px -22px rgba(0,0,0,.85);
-    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  }
-  body.mode-wet{ --accent1:#3fd6ff; --accent2:#4d7cff; }
+:root{
+  --bg:#0B0D10;
+  --panel:#14171C;
+  --panel-2:#181C22;
+  --line:#232830;
+  --txt:#EDF1F4;
+  --mut:#8C96A3;
+  --race:#21D07A;
+  --quali:#A45CFF;
+  --accent:var(--race);
+  --radius:14px;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --disp:"Barlow Condensed","Arial Narrow",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark}
+body{
+  background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:15px;line-height:1.4;
+  padding-bottom:env(safe-area-inset-bottom);
+  overscroll-behavior-y:none;
+}
+body.quali{--accent:var(--quali)}
 
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    font-family:var(--sans); color:var(--ink);
-    background:linear-gradient(165deg,var(--bg0),var(--bg1) 45%,var(--bg2));
-    min-height:100vh; -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
+/* ---------- Header ---------- */
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(11,13,16,.92);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top)) 16px 12px;
+}
+.brand{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.brand h1{
+  font-family:var(--disp);font-weight:700;font-size:26px;letter-spacing:.14em;
+}
+.brand h1 .x{color:var(--accent);transition:color .25s}
+.brand span{font-family:var(--mono);font-size:10.5px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
 
-  /* ---------- atmosphere (aurora) ---------- */
-  .bg{position:fixed; inset:0; z-index:-2; overflow:hidden}
-  .bg .layer{position:absolute; inset:-20%; transition:opacity .8s ease}
-  body.mode-dry .warm{opacity:1} body.mode-dry .cool{opacity:0}
-  body.mode-wet .warm{opacity:0} body.mode-wet .cool{opacity:1}
-  .blob{position:absolute; border-radius:50%; filter:blur(70px); opacity:.55; mix-blend-mode:screen}
-  .b1{width:60vw;height:60vw; left:-10vw; top:-8vh; animation:drift1 26s ease-in-out infinite}
-  .b2{width:55vw;height:55vw; right:-12vw; top:18vh; animation:drift2 31s ease-in-out infinite}
-  .b3{width:50vw;height:50vw; left:8vw; bottom:-18vh; animation:drift3 29s ease-in-out infinite}
-  .warm .b1{background:radial-gradient(circle,#ff7a2b,transparent 62%)}
-  .warm .b2{background:radial-gradient(circle,#ff2e63,transparent 62%)}
-  .warm .b3{background:radial-gradient(circle,#7b4bff,transparent 64%)}
-  .cool .b1{background:radial-gradient(circle,#27b6ff,transparent 62%)}
-  .cool .b2{background:radial-gradient(circle,#4d6dff,transparent 62%)}
-  .cool .b3{background:radial-gradient(circle,#16d0c4,transparent 64%)}
-  .bg::after{content:"";position:absolute;inset:0;
-    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
-                     linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-    background-size:46px 46px; mask-image:radial-gradient(circle at 50% 30%,#000,transparent 90%)}
-  @keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,4vh) scale(1.12)}}
-  @keyframes drift2{0%,100%{transform:translate(0,0) scale(1.05)}50%{transform:translate(-5vw,5vh) scale(.92)}}
-  @keyframes drift3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(4vw,-5vh) scale(1.1)}}
+.tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:5px;
+}
+.tabs button{
+  appearance:none;border:0;background:transparent;color:var(--mut);
+  font-family:var(--disp);font-weight:600;font-size:16px;letter-spacing:.12em;
+  padding:10px 0;border-radius:9px;cursor:pointer;transition:background .2s,color .2s;
+}
+.tabs button.on{background:var(--accent);color:#0B0D10}
+.sector-strip{display:flex;gap:4px;margin-top:10px}
+.sector-strip i{height:3px;flex:1;border-radius:2px;background:var(--line);transition:background .3s}
+.sector-strip i.lit{background:var(--accent)}
 
-  .wrap{max-width:600px; margin:0 auto; padding:0 16px 64px;
-    padding-top:calc(env(safe-area-inset-top) + 26px)}
+/* ---------- Search ---------- */
+.search{padding:12px 16px 4px}
+.search input{
+  width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  color:var(--txt);font-size:15px;padding:11px 14px;outline:none;
+}
+.search input::placeholder{color:var(--mut)}
+.search input:focus{border-color:var(--accent)}
 
-  /* ---------- header ---------- */
-  header{margin-bottom:18px}
-  .word{font-size:40px; font-weight:800; letter-spacing:.16em; line-height:1; margin:0;
-    background:linear-gradient(100deg,var(--accent1),var(--accent2));
-    -webkit-background-clip:text; background-clip:text; color:transparent; transition:.4s}
-  .word small{font:600 12px/1 var(--mono); letter-spacing:.32em; color:var(--mut);
-    -webkit-text-fill-color:var(--mut); display:inline-block; margin-left:6px; vertical-align:super}
-  .kerb{height:4px;border-radius:3px;margin:12px 0 10px;
-    background:repeating-linear-gradient(135deg,var(--accent2) 0 9px,#fff 9px 18px);opacity:.85}
-  .eyebrow{font:600 11px/1 var(--mono); letter-spacing:.28em; color:var(--mut2); text-transform:uppercase}
-  .chip{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:7px 12px;
-    border:1px solid var(--line);border-radius:999px;background:var(--glass);
-    font:600 12px var(--mono);color:var(--mut);backdrop-filter:blur(8px)}
-  .chip b{color:var(--ink);font-weight:700}
-  .dot{width:6px;height:6px;border-radius:50%;background:linear-gradient(var(--accent1),var(--accent2))}
+/* ---------- GP list ---------- */
+.list{padding:8px 16px 96px;display:flex;flex-direction:column;gap:8px}
+.gp{
+  display:flex;align-items:center;gap:12px;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px 14px;cursor:pointer;transition:border-color .15s;
+}
+.gp:active{border-color:var(--accent)}
+.gp .rnd{
+  font-family:var(--mono);font-size:11px;color:var(--mut);width:28px;flex:none;
+}
+.gp .flag{font-size:22px;flex:none}
+.gp .nm{flex:1;min-width:0}
+.gp .nm b{
+  display:block;font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:.05em;
+  text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.gp .nm small{color:var(--mut);font-size:12px}
+.gp .df{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
+.gp .df .wings{font-family:var(--mono);font-size:12.5px;color:var(--txt)}
+.gp .df .wings em{font-style:normal;color:var(--mut)}
+.gauge{display:flex;gap:2.5px}
+.gauge i{width:9px;height:4px;border-radius:2px;background:var(--line)}
+.gauge i.on{background:var(--accent)}
+.gp .done-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;opacity:0}
+.gp.done .done-dot{opacity:1}
+.empty{padding:40px 16px;text-align:center;color:var(--mut);font-size:14px;display:none}
 
-  /* ---------- controls ---------- */
-  .controls{position:sticky; top:0; z-index:20; padding:12px 0 10px; margin-bottom:6px;
-    background:linear-gradient(to bottom,var(--bg0) 60%,transparent)}
-  .seg{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:14px;
-    background:var(--glass);backdrop-filter:blur(10px)}
-  .seg button{flex:1;border:0;cursor:pointer;border-radius:10px;padding:11px 8px;
-    font:700 13px var(--sans);letter-spacing:.06em;color:var(--mut);background:transparent;
-    display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
-  .seg button .ic{font-size:15px}
-  .seg button.on{color:#0b1022;background:linear-gradient(120deg,var(--accent1),var(--accent2));
-    box-shadow:0 8px 22px -10px var(--accent2)}
-  .search{margin-top:10px;position:relative}
-  .search input{width:100%;border:1px solid var(--line);border-radius:13px;
-    background:var(--glass);color:var(--ink);padding:13px 14px 13px 40px;
-    font:500 15px var(--sans);outline:none;backdrop-filter:blur(10px)}
-  .search input::placeholder{color:var(--mut2)}
-  .search input:focus{border-color:color-mix(in srgb,var(--accent1) 60%,transparent)}
-  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--mut2);fill:none}
+/* ---------- Sheet ---------- */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.overlay.open{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:31;
+  background:var(--panel-2);border-radius:20px 20px 0 0;border:1px solid var(--line);border-bottom:0;
+  max-height:calc(100dvh - 44px);display:flex;flex-direction:column;
+  transform:translateY(102%);transition:transform .3s cubic-bezier(.32,.72,.24,1);
+}
+.sheet.open{transform:translateY(0)}
+.sheet-head{padding:10px 18px 14px;border-bottom:1px solid var(--line);flex:none}
+.grip{width:38px;height:4px;border-radius:2px;background:var(--line);margin:2px auto 12px}
+.sh-top{display:flex;align-items:center;gap:12px}
+.sh-top .flag{font-size:30px}
+.sh-top .t{flex:1;min-width:0}
+.sh-top h2{font-family:var(--disp);font-weight:700;font-size:24px;letter-spacing:.05em;text-transform:uppercase}
+.sh-top small{color:var(--mut);font-size:12.5px}
+.close{
+  appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--mut);
+  width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;flex:none;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--line);border-radius:8px;padding:5px 9px;color:var(--mut);
+}
+.tag.hot{border-color:var(--accent);color:var(--accent)}
+.mode-mini{
+  display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:14px;
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px;
+}
+.mode-mini button{
+  appearance:none;border:0;background:transparent;color:var(--mut);
+  font-family:var(--disp);font-weight:600;font-size:14px;letter-spacing:.1em;
+  padding:8px 0;border-radius:7px;cursor:pointer;
+}
+.mode-mini button.on{background:var(--accent);color:#0B0D10}
 
-  /* ---------- track list ---------- */
-  .list{display:flex;flex-direction:column;gap:9px;margin-top:6px}
-  .row{display:flex;align-items:center;gap:13px;width:100%;text-align:left;cursor:pointer;
-    border:1px solid var(--line);border-radius:16px;padding:13px 14px;
-    background:var(--glass);backdrop-filter:blur(9px);transition:transform .12s,border-color .2s,background .2s}
-  .row:hover{background:var(--glass2);border-color:color-mix(in srgb,var(--accent1) 35%,var(--line))}
-  .row:active{transform:scale(.985)}
-  .rnd{font:700 12px var(--mono);color:var(--mut2);min-width:30px}
-  .flag{font-size:25px;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
-  .meta{flex:1;min-width:0}
-  .meta h3{margin:0;font-size:15.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .meta p{margin:2px 0 0;font:500 12.5px var(--sans);color:var(--mut)}
-  .df{display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:56px}
-  .df .bar{width:48px;height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
-  .df .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent1),var(--accent2))}
-  .df .lab{font:600 9.5px var(--mono);letter-spacing:.12em;color:var(--mut2);text-transform:uppercase}
-  .empty{text-align:center;color:var(--mut2);padding:40px 10px;font-size:14px}
+.sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 18px 18px}
+.sec{margin-top:16px}
+.sec h3{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);
+  margin-bottom:8px;
+}
+.sec h3::before{content:"";width:8px;height:8px;border-radius:2.5px;background:var(--accent);flex:none}
+.sec h3::after{content:"";height:1px;flex:1;background:var(--line)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 14px;border-bottom:1px solid var(--line);
+}
+.row:last-child{border-bottom:0}
+.row .lbl{color:#C6CDD6;font-size:14.5px}
+.row .val{font-family:var(--mono);font-weight:600;font-size:16px;white-space:nowrap}
+.row .val u{text-decoration:none;color:var(--mut);font-size:11px;margin-left:3px}
 
-  /* ---------- sheet ---------- */
-  .scrim{position:fixed;inset:0;z-index:40;background:rgba(4,6,14,.6);backdrop-filter:blur(3px);
-    opacity:0;pointer-events:none;transition:opacity .28s}
-  .scrim.show{opacity:1;pointer-events:auto}
-  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:600px;margin:0 auto;
-    max-height:92vh;display:flex;flex-direction:column;
-    background:linear-gradient(180deg,rgba(24,22,46,.96),rgba(12,12,26,.98));
-    border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;
-    box-shadow:var(--shadow);transform:translateY(102%);transition:transform .32s cubic-bezier(.22,1,.36,1);
-    padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
-  .sheet.show{transform:translateY(0)}
-  .sheet .kerb{margin:0;border-radius:22px 22px 0 0;height:5px}
-  .grab{width:40px;height:4px;border-radius:3px;background:rgba(255,255,255,.25);margin:10px auto 4px}
-  .shead{padding:6px 18px 14px;border-bottom:1px solid var(--line)}
-  .shead-top{display:flex;align-items:center;gap:12px}
-  .shead-top .flag{font-size:30px}
-  .shead-top .x{margin-left:auto;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;
-    background:var(--glass);color:var(--ink);font-size:18px;cursor:pointer;line-height:1}
-  .shead h2{margin:0;font-size:20px;font-weight:800;letter-spacing:.01em}
-  .shead .sub{margin:2px 0 0;font:500 13px var(--sans);color:var(--mut)}
-  .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
-  .tag{font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);
-    border:1px solid var(--line);background:var(--glass);padding:4px 9px;border-radius:7px}
-  .tag.df-tag{color:var(--ink);border-color:color-mix(in srgb,var(--accent1) 45%,var(--line))}
+.note{
+  margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px 14px;font-size:13.5px;color:#C6CDD6;
+}
+.note b{color:var(--accent);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:4px}
+.note + .note{margin-top:8px}
+.src{margin-top:10px;font-family:var(--mono);font-size:10.5px;color:var(--mut);letter-spacing:.05em;text-align:center}
 
-  .smini{display:flex;gap:6px;padding:5px;margin:12px 18px 4px;border:1px solid var(--line);
-    border-radius:12px;background:var(--glass)}
-  .smini button{flex:1;border:0;cursor:pointer;border-radius:8px;padding:9px;font:700 12px var(--sans);
-    letter-spacing:.05em;color:var(--mut);background:transparent;display:flex;align-items:center;justify-content:center;gap:6px;transition:.2s}
-  .smini button.on{color:#0b1022;background:linear-gradient(120deg,var(--accent1),var(--accent2))}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btn{
+  appearance:none;border-radius:12px;font-family:var(--disp);font-weight:600;font-size:16px;
+  letter-spacing:.08em;padding:13px 0;cursor:pointer;
+}
+.btn.copy{border:0;background:var(--accent);color:#0B0D10}
+.btn.mark{border:1px solid var(--line);background:transparent;color:var(--txt)}
+.btn.mark.on{border-color:var(--accent);color:var(--accent)}
 
-  .sbody{overflow-y:auto;padding:6px 18px 18px;-webkit-overflow-scrolling:touch}
-  .sec{margin-top:14px}
-  .sec h4{display:flex;align-items:center;gap:9px;margin:0 0 9px;font:700 11px var(--mono);
-    letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-  .sec h4::before{content:"";width:7px;height:7px;border-radius:2px;background:linear-gradient(var(--accent1),var(--accent2))}
-  .sec h4 .ln{flex:1;height:1px;background:var(--line)}
-  .panel{border:1px solid var(--line);border-radius:14px;background:var(--glass);overflow:hidden}
-  .kv{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px}
-  .kv+.kv{border-top:1px solid rgba(255,255,255,.055)}
-  .kv span{font:500 13.5px var(--sans);color:var(--mut);line-height:1.3}
-  .kv b{font:700 16px var(--mono);color:var(--ink);letter-spacing:.02em;white-space:nowrap}
-  .kv b em{font-style:normal;color:var(--mut2);font-size:12px;font-weight:600;margin-left:2px}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:40;
+  background:var(--txt);color:#0B0D10;font-family:var(--mono);font-size:12.5px;font-weight:600;
+  padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
-  .tip{margin-top:16px;border:1px solid var(--line);border-left:3px solid var(--accent1);
-    border-radius:10px;background:var(--glass);padding:12px 14px}
-  .tip .t{font:700 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut2);margin-bottom:6px}
-  .tip p{margin:0;font-size:13.5px;line-height:1.5;color:#d7dcec}
-  .note{margin-top:10px;font:500 12px var(--sans);line-height:1.5;color:var(--mut2);padding:0 2px}
-  .note b{color:var(--mut)}
-  .copy{margin-top:16px;width:100%;border:0;cursor:pointer;border-radius:13px;padding:15px;
-    font:700 14px var(--sans);letter-spacing:.04em;color:#0b1022;
-    background:linear-gradient(120deg,var(--accent1),var(--accent2));box-shadow:0 12px 28px -14px var(--accent2);
-    display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .12s}
-  .copy:active{transform:scale(.98)}
+footer{padding:0 16px 28px;text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--mut);letter-spacing:.05em}
 
-  footer{margin-top:26px;text-align:center;font:500 11.5px/1.7 var(--sans);color:var(--mut2)}
-  footer b{color:var(--mut)}
-
-  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:60;
-    background:rgba(20,18,40,.96);border:1px solid var(--line);color:var(--ink);
-    padding:12px 20px;border-radius:12px;font:600 13px var(--sans);box-shadow:var(--shadow);
-    opacity:0;pointer-events:none;transition:.3s}
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-
-  :focus-visible{outline:2px solid var(--accent1);outline-offset:2px}
-  @media (prefers-reduced-motion:reduce){
-    .blob{animation:none!important}
-    *{transition-duration:.001ms!important}
-  }
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+}
+@media (min-width:700px){
+  .list,.search,header{max-width:640px;margin-left:auto;margin-right:auto}
+  .sheet{max-width:640px;left:50%;transform:translate(-50%,102%)}
+  .sheet.open{transform:translate(-50%,0)}
+}
 </style>
 </head>
-<body class="mode-dry">
-  <div class="bg" aria-hidden="true">
-    <div class="layer warm"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
-    <div class="layer cool"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>APE<span class="x">X</span></h1>
+    <span>F1 26 · Pista seca · 24 GPs</span>
   </div>
-
-  <div class="wrap">
-    <header>
-      <p class="eyebrow">Cofre de acertos · F1 25</p>
-      <h1 class="word">APEX<small>F1·25</small></h1>
-      <div class="kerb"></div>
-      <div class="chip"><span class="dot"></span>Controle · <b>TC + ABS</b> · câmbio manual</div>
-    </header>
-
-    <div class="controls">
-      <div class="seg" role="tablist" aria-label="Condição da pista">
-        <button id="mDry" class="on" onclick="setMode('dry')"><span class="ic">☀️</span>Pista seca</button>
-        <button id="mWet" onclick="setMode('wet')"><span class="ic">🌧️</span>Chuva</button>
-      </div>
-      <div class="search">
-        <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
-        <input id="q" type="search" inputmode="search" placeholder="Buscar GP ou circuito…" oninput="render()" autocomplete="off" />
-      </div>
-    </div>
-
-    <div id="list" class="list"></div>
-
-    <footer>
-      As 24 pistas foram pesquisadas uma a uma em fonte de setups de <b>controle</b> do F1 25 (testados em pad). O diferencial de aceleração ativa vem em 10% (entrega suave no controle) — com TC ligado você pode travá-lo mais pra ganhar tração. "Máx" de pressão = topo do slider.<br>
-      Funciona offline · feito por Matheus
-    </footer>
+  <div class="tabs" role="tablist" aria-label="Tipo de setup">
+    <button id="tabRace" class="on" role="tab" aria-selected="true">Corrida</button>
+    <button id="tabQuali" role="tab" aria-selected="false">Classificação</button>
   </div>
+  <div class="sector-strip" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i></div>
+</header>
 
-  <div class="scrim" id="scrim" onclick="closeSheet()"></div>
-  <aside class="sheet" id="sheet" role="dialog" aria-modal="true">
-    <div class="kerb"></div>
-    <div class="grab"></div>
-    <div class="shead" id="shead"></div>
-    <div class="smini" id="smini"></div>
-    <div class="sbody" id="sbody"></div>
-  </aside>
+<div class="search">
+  <input id="q" type="search" placeholder="Buscar GP, cidade ou circuito" autocomplete="off">
+</div>
 
-  <div class="toast" id="toast">Setup copiado ✓</div>
+<main class="list" id="list"></main>
+<div class="empty" id="empty">Nenhum GP encontrado.</div>
 
-<script>
-/* ===== setups reais por pista (fonte: especialista de setups de controle F1 25) =====
-   D(asaDiant, asaTras, diffAtiva, diffInativa, cambDiant, cambTras, convDiant, convTras,
-     suspDiant, suspTras, barraDiant, barraTras, altDiant, altTras, balanceio%, pressao%, pneuDiant, pneuTras) */
-function D(fw,rw,dOn,dOff,cF,cR,tF,tR,sF,sR,aF,aR,rF,rR,bb,bp,pF,pR){
-  return{fw,rw,diffOn:dOn,diffOff:dOff,camberF:cF,camberR:cR,toeF:tF,toeR:tR,
-    suspF:sF,suspR:sR,arbF:aF,arbR:aR,rideF:rF,rideR:rR,brakeBias:bb,brakePressure:bp,tyreF:pF,tyreR:pR};
-}
-/* chuva (derivada das instruções de molhado da própria fonte, por pista):
-   + asa e bem mais espaçada (traseira ~5 acima da frente), diff de inativa a 65 pra segurar
-   rotação, barras 14/10 estáveis, altura elevada. Pneu/freio e geometria seguem o seco. */
-function W(d){
-  const fw=Math.min(d.fw+8,45), rw=Math.min(fw+5,50);
-  return{fw,rw,diffOn:10,diffOff:65,camberF:d.camberF,camberR:d.camberR,toeF:d.toeF,toeR:d.toeR,
-    suspF:d.suspF,suspR:d.suspR,arbF:14,arbR:10,rideF:d.rideF+4,rideR:Math.min(d.rideR+3,50),
-    brakeBias:d.brakeBias,brakePressure:d.brakePressure,tyreF:d.tyreF,tyreR:d.tyreR};
-}
+<footer>Base: setups SRS pós atualização de handling do 2026 Season Pack · feitos no volante</footer>
 
-const RAW=[
- ["GP da Austrália","Melbourne","🇦🇺", D(17,18,10,55,-3.50,-2.00,0.00,0.15,41,2,12,16,21,49,55,100,29.5,26.5),
-  "4 zonas de DRS — asa baixa pra não ser ultrapassado nas retas. Cuidado com a T13 (não toque na grama) e capriche na saída da última curva pra ganhar na reta dos boxes."],
- ["GP da China","Xangai","🇨🇳", D(28,30,10,55,-3.50,-2.00,0.03,0.13,41,1,4,8,22,49,55,100,26.0,22.0),
-  "Reta traseira enorme — asa média pra defender com a AI. Pneus do lado esquerdo sofrem mais. Fim de semana Sprint (só 1 treino antes de travar o setup)."],
- ["GP do Japão","Suzuka","🇯🇵", D(25,27,10,55,-3.00,-2.00,0.03,0.13,41,3,14,10,22,49,55,100,29.5,26.5),
-  "Asa média pra competir nas retas apesar do setor 1 sinuoso. T1 estreita na largada — segure na 1ª volta pra não bater e danificar a asa."],
- ["GP do Bahrein","Sakhir","🇧🇭", D(26,28,10,55,-3.50,-2.00,0.03,0.13,41,3,14,10,22,49,55,100,29.0,26.5),
-  "Pista 'rear-limited': a traseira superaquece e a tração piora com o pneu gasto. Seja progressivo no acelerador no fim do stint. 3 DRS."],
- ["GP da Arábia Saudita","Jeddah","🇸🇦", D(8,10,10,50,-3.50,-2.00,0.03,0.13,41,3,14,10,23,50,55,100,29.5,26.5),
-  "Reta é rei, mas o muro pune. Asa traseira acima da dianteira pra estabilidade nas esses do setor 1. Pneu macio gasta ~10%/volta."],
- ["GP de Miami","Miami","🇺🇸", D(9,12,10,55,-3.50,-2.00,0.05,0.15,41,3,14,10,22,49,55,100,29.5,26.5),
-  "Pouca asa, mas a traseira superaquece se você girar saindo das lentas — seja suave. Fim de semana Sprint. Macio quase inutilizável em corrida. (Pra mais estabilidade no pneu gasto, dá pra subir a 19/22.)"],
- ["GP da Emília-Romanha","Ímola","🇮🇹", D(25,27,10,55,-3.50,-2.00,0.05,0.15,41,3,14,10,23,50,55,100,26.0,26.5),
-  "Asa média pra defender na reta longa. Cuidado com cortes de pista na última chicane (punição). A AI é muito rápida nas retas aqui — considere baixar a dificuldade."],
- ["GP de Mônaco","Monte Carlo","🇲🇨", D(47,50,10,55,-3.50,-2.00,0.00,0.15,39,6,14,10,23,50,55,100,24.0,22.0),
-  "Sobrevivência. Asa máxima, frente 3 cliques abaixo da traseira. Seja suave no acelerador e na direção — não use toda a faixa do analógico."],
- ["GP da Espanha","Barcelona","🇪🇸", D(28,30,10,50,-3.50,-2.00,0.00,0.15,41,3,12,16,22,49,55,100,29.5,26.5),
-  "Pista de curva — quase só ultrapassa na T1, então a quali decide. Pneu dianteiro-esquerdo é o limite. ERS acaba rápido: guarde pra reta dos boxes."],
- ["GP do Canadá","Montreal","🇨🇦", D(25,27,10,55,-3.50,-2.00,0.03,0.13,41,3,4,8,22,49,55,100,26.0,26.5),
-  "Retas + chicanes (3 DRS). A tração fica difícil no pneu gasto, por isso barras bem macias (4/8). Cuidado com o corte na chicane final. (Se sofrer demais no fim do stint, suba a asa pra 38/40.)"],
- ["GP da Áustria","Red Bull Ring","🇦🇹", D(16,18,10,55,-3.50,-2.00,0.03,0.13,41,3,12,16,22,49,55,100,28.0,25.0),
-  "Metade da volta é DRS — asa baixa. Tração é razoável aqui. Pra corridas de 50%, dá pra usar barras 14/10 pra mais estabilidade no fim do stint."],
- ["GP da Grã-Bretanha","Silverstone","🇬🇧", D(28,30,10,55,-3.50,-2.00,0.03,0.13,41,3,14,10,22,49,55,100,29.5,26.5),
-  "Asa um pouco mais alta pela estabilidade no pneu gasto nos setores 1 e 3. Desgaste e temperatura altíssimos (pneus do lado esquerdo)."],
- ["GP da Bélgica","Spa-Francorchamps","🇧🇪", D(0,2,10,55,-3.50,-2.00,0.00,0.15,41,3,14,10,22,49,55,100,29.5,26.5),
-  "Setores 1 e 3 quase tudo acelerador — asa quase zero pela reta. Toe traseiro extra pra estabilidade na chicane final e em Eau Rouge."],
- ["GP da Hungria","Hungaroring","🇭🇺", D(42,44,10,55,-2.50,-2.00,0.00,0.15,41,3,14,10,22,49,55,100,29.5,26.5),
-  "Apertada e sinuosa — quase impossível ultrapassar; quali e estratégia decidem. Alta sustentação. Macio superaquece, ruim de corrida."],
- ["GP da Holanda","Zandvoort","🇳🇱", D(34,36,10,55,-2.50,-2.00,0.00,0.15,41,3,14,10,22,49,53,100,28.5,25.5),
-  "Alta (não máxima) sustentação. Pneus do lado esquerdo sofrem muito mais — os do lado direito precisam de pressão menor pra aquecer."],
- ["GP da Itália","Monza","🇮🇹", D(0,3,10,50,-2.50,-2.00,0.00,0.13,41,3,14,10,22,49,55,100,29.5,26.5),
-  "Sustentação mínima — reta é tudo. Monte peças de motor frescas. Frenagens pesadas nas chicanes. Toe traseiro extra pra estabilidade."],
- ["GP do Azerbaijão","Baku","🇦🇿", D(7,10,10,55,-3.50,-2.00,0.05,0.15,41,3,14,10,22,49,55,100,27.0,26.5),
-  "Reta de 2 km — asa baixa. Setor do 'castelo' apertado, fácil bater no muro. Espaçamento de 3 cliques pra tração estável."],
- ["GP de Singapura","Marina Bay","🇸🇬", D(42,44,10,55,-3.50,-2.00,0.03,0.13,41,3,14,10,23,50,53,100,26.0,26.5),
-  "Layout nova: 2 retas e 4 DRS — alta (não máxima) sustentação. Traseira-direita superaquece. Pista quente: gerencie temperatura."],
- ["GP dos EUA","Austin · COTA","🇺🇸", D(40,42,10,55,-3.50,-2.00,0.00,0.15,41,3,14,10,22,49,55,100,29.5,26.5),
-  "Alta sustentação compensa muito aqui (o especialista chama de 'slam dunk'): mais fácil no pneu gasto e pra seguir carros. Traseira superaquece. Sprint."],
- ["GP do México","Cidade do México","🇲🇽", D(28,31,10,55,-3.50,-2.00,0.03,0.13,41,3,14,10,22,49,55,100,29.5,26.5),
-  "Ar rarefeito (altitude). Asa média-alta (28/31); dá pra ir a 38/41 pela estabilidade no pneu gasto, mas fica vulnerável na reta. Tração difícil com pneu gasto."],
- ["GP do Brasil","Interlagos","🇧🇷", D(25,27,10,55,-3.50,-2.00,0.03,0.13,41,3,14,10,22,49,53,100,29.5,26.5),
-  "Muito acelerador — asa média. Traseira-direita superaquece. Sprint. Estabilidade e consistência ganham posições quando o pneu dos outros cai."],
- ["GP de Las Vegas","Las Vegas","🇺🇸", D(5,8,10,55,-3.50,-2.00,0.03,0.13,41,3,14,10,22,49,55,100,28.0,25.0),
-  "Strip enorme — asa baixíssima. Pista fria e de baixo grip, a traseira escorrega; muito cuidado na chicane esquerda-direita-esquerda final."],
- ["GP do Catar","Lusail","🇶🇦", D(42,44,10,45,-3.50,-2.00,0.03,0.13,41,3,12,16,22,49,53,100,29.5,26.5),
-  "Alta sustentação, mas a tração é boa (diff de inativa mais baixo, 45). Curvas de alta castigam o pneu. Duro em temperatura, desgaste, ERS e combustível. Sprint."],
- ["GP de Abu Dhabi","Yas Marina","🇦🇪", D(28,30,10,55,-3.50,-2.00,0.03,0.13,41,3,14,10,22,49,55,100,29.5,26.5),
-  "Média-alta sustentação; 28/30 ultrapassa melhor, 38/40 é mais estável no pneu gasto. Traseira-direita superaquece. Macio dura poucas voltas."],
-];
-
-function dfLabel(rw){ return rw<=18?"Baixo":rw<=30?"Médio":rw<=41?"Alto":"Máximo"; }
-
-const TRACKS = RAW.map((r,i)=>({
-  round:i+1, gp:r[0], circuit:r[1], flag:r[2], df:dfLabel(r[3].rw),
-  tip:r[4], dry:r[3], wet:W(r[3])
-}));
-
-/* ---------- state ---------- */
-let mode="dry", openIdx=null;
-
-function setMode(m){
-  mode=m;
-  document.body.classList.toggle("mode-wet",m==="wet");
-  document.body.classList.toggle("mode-dry",m==="dry");
-  mDry.classList.toggle("on",m==="dry"); mWet.classList.toggle("on",m==="wet");
-  if(openIdx!==null) fillSheet(openIdx);
-}
-
-/* ---------- render list ---------- */
-function render(){
-  const q=document.getElementById("q").value.trim().toLowerCase();
-  const list=document.getElementById("list");
-  const items=TRACKS.filter(t=> !q || t.gp.toLowerCase().includes(q) || t.circuit.toLowerCase().includes(q));
-  if(!items.length){ list.innerHTML='<div class="empty">Nenhum GP encontrado.</div>'; return; }
-  list.innerHTML=items.map(t=>{
-    const pct=Math.round(t.dry.rw/50*100);
-    return `<button class="row" onclick="openSheet(${t.round-1})">
-      <span class="rnd">R${String(t.round).padStart(2,"0")}</span>
-      <span class="flag">${t.flag}</span>
-      <span class="meta"><h3>${t.gp}</h3><p>${t.circuit}</p></span>
-      <span class="df"><span class="bar"><i style="width:${pct}%"></i></span><span class="lab">${t.df}</span></span>
-    </button>`;
-  }).join("");
-}
-
-/* ---------- setup -> seções (ordem do menu F1 25) ---------- */
-function sections(s){
-  const pct=v=>`${v}<em>%</em>`, deg=v=>`${v.toFixed(2)}<em>°</em>`, psi=v=>`${v.toFixed(1)}<em> psi</em>`;
-  return [
-    ["Aerodinâmica",[["Asa dianteira",s.fw],["Asa traseira",s.rw]]],
-    ["Transmissão",[["Diferencial — aceleração ativa",pct(s.diffOn)],["Diferencial — aceleração inativa",pct(s.diffOff)]]],
-    ["Geometria da suspensão",[["Cambagem dianteira",deg(s.camberF)],["Cambagem traseira",deg(s.camberR)],["Convergência dianteira",deg(s.toeF)],["Convergência traseira",deg(s.toeR)]]],
-    ["Suspensão",[["Suspensão dianteira",s.suspF],["Suspensão traseira",s.suspR],["Barra estabiliz. dianteira",s.arbF],["Barra estabiliz. traseira",s.arbR],["Altura dianteira",s.rideF],["Altura traseira",s.rideR]]],
-    ["Freios",[["Balanceamento do freio dianteiro",pct(s.brakeBias)],["Pressão dos freios",pct(s.brakePressure)]]],
-    ["Pneus",[["Pressão dianteira",psi(s.tyreF)],["Pressão traseira",psi(s.tyreR)]]],
-  ];
-}
-
-function fillSheet(i){
-  const t=TRACKS[i], s=(mode==="wet")?t.wet:t.dry;
-  const condTag=(mode==="wet")?'🌧️ Chuva':'☀️ Pista seca';
-  document.getElementById("shead").innerHTML=`
-    <div class="shead-top">
-      <span class="flag">${t.flag}</span>
-      <div><h2>${t.gp}</h2><p class="sub">${t.circuit} · Rodada ${t.round}</p></div>
-      <button class="x" onclick="closeSheet()" aria-label="Fechar">×</button>
+<div class="overlay" id="overlay"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Setup do GP">
+  <div class="sheet-head">
+    <div class="grip"></div>
+    <div class="sh-top">
+      <div class="flag" id="shFlag">🏁</div>
+      <div class="t"><h2 id="shName">GP</h2><small id="shSub">Circuito</small></div>
+      <button class="close" id="shClose" aria-label="Fechar">✕</button>
     </div>
     <div class="tags">
-      <span class="tag df-tag">Sustentação ${t.df}</span>
-      <span class="tag">${condTag}</span>
-    </div>`;
-  document.getElementById("smini").innerHTML=`
-    <button class="${mode==='dry'?'on':''}" onclick="setMode('dry')">☀️ Seca</button>
-    <button class="${mode==='wet'?'on':''}" onclick="setMode('wet')">🌧️ Chuva</button>`;
-  const secHtml=sections(s).map(([title,rows])=>`
-    <div class="sec"><h4>${title}<span class="ln"></span></h4>
-      <div class="panel">${rows.map(([k,v])=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`).join("")}</div>
-    </div>`).join("");
-  const tipBlock = (mode==='wet')
-    ? `<div class="tip"><div class="t">Nota · chuva</div><p>Acerto de chuva: mais asa e bem mais espaçada (traseira ~5 acima da frente) pra tração, diferencial de inativa a 65% pra segurar a rotação, barras 14/10 e altura elevada. Seja muito suave e progressivo no acelerador.</p></div>`
-    : `<div class="tip"><div class="t">Notas da pista</div><p>${t.tip}</p></div>`
-      + `<p class="note"><b>⚙️ Diferencial:</b> a aceleração ativa vem em 10% (entrega suave no controle). Com TC ligado, pode subir pra ~50–70% se quiser mais tração na saída das curvas.</p>`;
-  document.getElementById("sbody").innerHTML=
-    secHtml + tipBlock +
-    `<button class="copy" onclick="copySetup(${i})">📋 Copiar setup</button>`;
+      <span class="tag hot" id="tagDf">Sustentação</span>
+      <span class="tag">☀ Pista seca</span>
+      <span class="tag" id="tagMode">Corrida</span>
+    </div>
+    <div class="mode-mini">
+      <button id="miniRace" class="on">Corrida</button>
+      <button id="miniQuali">Classificação</button>
+    </div>
+  </div>
+  <div class="sheet-body" id="shBody"></div>
+</section>
+
+<div class="toast" id="toast">Setup copiado</div>
+
+<script>
+/* =====================================================================
+   DADOS · edite aqui para atualizar setups
+   Ordem dos campos igual à tela do jogo:
+   fw asa diant · rw asa tras · don dif. aceleração ativa % · doff dif. aceleração inativa %
+   cf/cr cambagem ° · tf/tr convergência ° · sf/sr suspensão · af/ar barra estabiliz.
+   hf/hr altura · bb balanceamento freio diant % · bp pressão freios % · pf/pr pneus psi
+   src: 1 = base SRS verificada · 0 = meta calibrado (mesmo template SRS)
+===================================================================== */
+const K = { don:80, cf:-3.50, cr:-2.00, tf:0.00, tr:0.10, bp:100 };
+const T = [
+{r:1, id:"aus", flag:"🇦🇺", name:"GP da Austrália", sub:"Melbourne · Albert Park", df:3, src:0,
+ race:{fw:42,rw:26,doff:35,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:26.0,pr:22.0},
+ quali:{fw:44,rw:26,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:26.0,pr:22.0},
+ tip:"Curvas rápidas e fluidas. Saída limpa da T12 e T13 define a reta final.",
+ strat:"1 parada · Médio para Duro · pit por volta da volta 14 a 17."},
+{r:2, id:"chn", flag:"🇨🇳", name:"GP da China", sub:"Xangai · Shanghai International", df:3, src:0,
+ race:{fw:42,rw:26,doff:35,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:25.0,pr:21.5},
+ quali:{fw:44,rw:26,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:25.0,pr:21.5},
+ tip:"O caracol da T1 e T2 castiga o pneu dianteiro. Entrada paciente, acelera tarde.",
+ strat:"1 parada · Médio para Duro · cuide da temperatura dos dianteiros."},
+{r:3, id:"jpn", flag:"🇯🇵", name:"GP do Japão", sub:"Suzuka · Suzuka Circuit", df:4, src:0,
+ race:{fw:46,rw:32,doff:33,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.5,pr:21.5},
+ quali:{fw:48,rw:32,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.5,pr:21.5},
+ tip:"Os esses do setor 1 pedem aero e ritmo. Não brigue com o volante, flua.",
+ strat:"1 parada · Médio para Duro · desgaste alto do dianteiro esquerdo."},
+{r:4, id:"brn", flag:"🇧🇭", name:"GP do Bahrein", sub:"Sakhir · Bahrain International", df:3, src:0,
+ race:{fw:42,rw:24,doff:38,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:58,pf:25.0,pr:21.0},
+ quali:{fw:44,rw:24,doff:33,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:58,pf:25.0,pr:21.0},
+ tip:"Pista de tração e freada forte. Curto na saída das lentas pra poupar traseira.",
+ strat:"1 a 2 paradas · traseiros sofrem · Médio, Duro e reavalie."},
+{r:5, id:"sau", flag:"🇸🇦", name:"GP da Arábia Saudita", sub:"Jidá · Jeddah Corniche", df:2, src:0,
+ race:{fw:40,rw:22,doff:36,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:26.0,pr:22.0},
+ quali:{fw:42,rw:22,doff:31,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:26.0,pr:22.0},
+ tip:"Rua mais rápida do jogo. Confiança nas cegas, muro perdoa zero.",
+ strat:"1 parada · Médio para Duro · safety car muda tudo aqui."},
+{r:6, id:"mia", flag:"🇺🇸", name:"GP de Miami", sub:"Miami · Miami International", df:2, src:0,
+ race:{fw:38,rw:20,doff:36,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:26.5,pr:22.5},
+ quali:{fw:40,rw:20,doff:31,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:26.5,pr:22.5},
+ tip:"Setor final lento e travado depois de retas longas. Freie reto na T17.",
+ strat:"1 parada · Médio para Duro · pit por volta da volta 15 a 18."},
+{r:7, id:"can", flag:"🇨🇦", name:"GP do Canadá", sub:"Montreal · Gilles Villeneuve", df:2, src:0,
+ race:{fw:36,rw:18,doff:40,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:58,pf:26.5,pr:22.5},
+ quali:{fw:38,rw:18,doff:35,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:58,pf:26.5,pr:22.5},
+ tip:"Ataque as zebras das chicanes, mas respeite o Muro dos Campeões.",
+ strat:"1 parada · Médio para Duro · freios esquentam, gerencie."},
+{r:8, id:"mon", flag:"🇲🇨", name:"GP de Mônaco", sub:"Monte Carlo · Circuit de Monaco", df:5, src:0,
+ race:{fw:50,rw:44,doff:30,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:56,pf:23.5,pr:21.0},
+ quali:{fw:50,rw:46,doff:30,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:56,pf:23.5,pr:21.0},
+ tip:"Classificação vale mais que a corrida. Aqui a volta de quali é tudo.",
+ strat:"1 parada · Médio para Duro · ultrapassar é quase impossível, posição de pista manda."},
+{r:9, id:"esp", flag:"🇪🇸", name:"GP da Espanha", sub:"Barcelona · Catalunya", df:4, src:0,
+ race:{fw:46,rw:30,doff:34,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.5,pr:21.5},
+ quali:{fw:48,rw:30,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.5,pr:21.5},
+ tip:"T3 e T9 são longas e carregam o dianteiro. Gerencie temperatura desde cedo.",
+ strat:"1 a 2 paradas · desgaste alto · Médio, Duro e monitore."},
+{r:10, id:"aut", flag:"🇦🇹", name:"GP da Áustria", sub:"Spielberg · Red Bull Ring", df:2, src:1,
+ race:{fw:40,rw:20,doff:35,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:25.5,pr:21.5},
+ quali:{fw:42,rw:20,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:25.5,pr:21.5},
+ tip:"Saída limpa da T1 e T3 alimenta as retas. Limites de pista são rígidos.",
+ strat:"1 parada · Médio para Duro · pit entre a volta 9 e 11."},
+{r:11, id:"gbr", flag:"🇬🇧", name:"GP da Grã-Bretanha", sub:"Silverstone Circuit", df:4, src:0,
+ race:{fw:44,rw:30,doff:34,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.5,pr:21.5},
+ quali:{fw:46,rw:30,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.5,pr:21.5},
+ tip:"Copse e Maggotts-Becketts pedem compromisso total. Aero estável vale ouro.",
+ strat:"1 parada · Médio para Duro · vento muda o carro aqui."},
+{r:12, id:"bel", flag:"🇧🇪", name:"GP da Bélgica", sub:"Spa-Francorchamps", df:2, src:0,
+ race:{fw:34,rw:16,doff:36,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:26.5,pr:22.5},
+ quali:{fw:36,rw:16,doff:31,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:26.5,pr:22.5},
+ tip:"Compromisso: setor 1 e 3 querem asa baixa, setor 2 quer grip. Eau Rouge flat.",
+ strat:"1 parada · Médio para Duro · vácuo forte na Kemmel."},
+{r:13, id:"hun", flag:"🇭🇺", name:"GP da Hungria", sub:"Budapeste · Hungaroring", df:5, src:0,
+ race:{fw:48,rw:38,doff:32,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:56,pf:24.0,pr:21.0},
+ quali:{fw:50,rw:38,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:56,pf:24.0,pr:21.0},
+ tip:"Kart gigante: curva atrás de curva. Rotação e tração acima de velocidade.",
+ strat:"1 a 2 paradas · calor castiga · posição de pista importa muito."},
+{r:14, id:"ned", flag:"🇳🇱", name:"GP da Holanda", sub:"Zandvoort · CM.com Circuit", df:4, src:0,
+ race:{fw:46,rw:34,doff:34,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.5,pr:21.5},
+ quali:{fw:48,rw:34,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.5,pr:21.5},
+ tip:"Curvas inclinadas: use o banking da T3 e da última pra carregar velocidade.",
+ strat:"1 parada · Médio para Duro · pista estreita, quali decide."},
+{r:15, id:"ita", flag:"🇮🇹", name:"GP da Itália", sub:"Monza · Autodromo Nazionale", df:1, src:1,
+ race:{fw:18,rw:4,doff:40,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:57,pf:29.5,pr:25.0},
+ quali:{fw:20,rw:4,doff:35,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:57,pf:29.5,pr:25.0},
+ tip:"Templo da velocidade: asa mínima. Saída da Parabolica define a volta inteira.",
+ strat:"1 parada · Médio para Duro · pit entre a volta 13 e 17 · vácuo vale décimos na quali."},
+{r:16, id:"mad", flag:"🇪🇸", name:"GP de Madri", sub:"Madring · Circuito de Madrid", df:3, src:2,
+ race:{fw:44,rw:26,doff:36,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:25.5,pr:21.5},
+ quali:{fw:46,rw:26,doff:31,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:25.5,pr:21.5},
+ tip:"Pista nova pra todo mundo. Tração no setor 2 é onde a volta nasce. La Monumental flat.",
+ strat:"1 parada · Médio para Duro · janela por volta da volta 12 a 15."},
+{r:17, id:"aze", flag:"🇦🇿", name:"GP do Azerbaijão", sub:"Baku City Circuit", df:2, src:0,
+ race:{fw:28,rw:10,doff:38,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:58,pf:27.5,pr:23.5},
+ quali:{fw:30,rw:10,doff:33,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:58,pf:27.5,pr:23.5},
+ tip:"Reta de 2 km + setor do castelo estreito. Freie reto, muros não negociam.",
+ strat:"1 parada · Médio para Duro · alto risco de safety car, fique esperto."},
+{r:18, id:"sgp", flag:"🇸🇬", name:"GP de Singapura", sub:"Marina Bay Street Circuit", df:5, src:0,
+ race:{fw:48,rw:40,doff:32,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:56,pf:23.5,pr:21.0},
+ quali:{fw:50,rw:40,doff:30,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:56,pf:23.5,pr:21.0},
+ tip:"Maratona urbana: 19 curvas, zero descanso. Consistência ganha de heroísmo.",
+ strat:"1 parada · Médio para Duro · corrida longa, poupe o carro no início."},
+{r:19, id:"usa", flag:"🇺🇸", name:"GP dos Estados Unidos", sub:"Austin · COTA", df:3, src:0,
+ race:{fw:44,rw:28,doff:35,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:25.0,pr:21.5},
+ quali:{fw:46,rw:28,doff:30,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:25.0,pr:21.5},
+ tip:"Subida cega da T1 e os esses do setor 1. Pista ondulada, altura não baixa.",
+ strat:"1 a 2 paradas · desgaste médio-alto · Médio para Duro."},
+{r:20, id:"mex", flag:"🇲🇽", name:"GP do México", sub:"Cidade do México · Hermanos Rodríguez", df:5, src:0,
+ race:{fw:50,rw:40,doff:35,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:25.0,pr:21.5},
+ quali:{fw:50,rw:42,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:25.0,pr:21.5},
+ tip:"Altitude: asa máxima mas o ar rarefeito deixa o carro escorregadio mesmo assim.",
+ strat:"1 parada · Médio para Duro · freios sofrem com o ar fino."},
+{r:21, id:"bra", flag:"🇧🇷", name:"GP do Brasil", sub:"Interlagos · José Carlos Pace", df:3, src:0,
+ race:{fw:42,rw:26,doff:35,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:25.5,pr:21.5},
+ quali:{fw:44,rw:26,doff:30,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:25.5,pr:21.5},
+ tip:"Casa. Saída do S do Senna e tração na Junção alimentam as duas retas.",
+ strat:"1 parada · Médio para Duro · pista curta, tráfego constante."},
+{r:22, id:"lvg", flag:"🇺🇸", name:"GP de Las Vegas", sub:"Las Vegas Strip Circuit", df:1, src:0,
+ race:{fw:20,rw:6,doff:40,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:57,pf:29.5,pr:26.0},
+ quali:{fw:22,rw:6,doff:35,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:57,pf:29.5,pr:26.0},
+ tip:"Frio e reto: pneu demora a aquecer. Pressão alta ajuda, primeira volta com calma.",
+ strat:"1 parada · Médio para Duro · aquecimento de pneu é o desafio real."},
+{r:23, id:"qat", flag:"🇶🇦", name:"GP do Catar", sub:"Losail International", df:4, src:0,
+ race:{fw:46,rw:34,doff:33,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.0,pr:21.0},
+ quali:{fw:48,rw:34,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.0,pr:21.0},
+ tip:"Fluida e rápida: mata pneu dianteiro. Gerencie temperatura ou pague no fim do stint.",
+ strat:"1 a 2 paradas · desgaste dianteiro alto · monitore desde a volta 5."},
+{r:24, id:"abu", flag:"🇦🇪", name:"GP de Abu Dhabi", sub:"Yas Marina Circuit", df:3, src:0,
+ race:{fw:42,rw:24,doff:36,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:25.5,pr:21.5},
+ quali:{fw:44,rw:24,doff:31,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:25.5,pr:21.5},
+ tip:"Setor final lento e técnico: tração manda. Não sacrifique saída por entrada.",
+ strat:"1 parada · Médio para Duro · pit por volta da volta 14 a 17."}
+];
+/* ===================================================================== */
+
+const DF_LABEL = {1:"Sustentação mínima",2:"Sustentação baixo",3:"Sustentação médio",4:"Sustentação alto",5:"Sustentação máxima"};
+const SRC_LABEL = {1:"Base SRS oficial verificada (pós update de handling)",2:"Direção SRS verificada, valores calibrados no template",0:"Meta calibrado no template SRS verificado"};
+
+const $ = s => document.querySelector(s);
+const list = $("#list"), empty = $("#empty");
+const sheet = $("#sheet"), overlay = $("#overlay"), shBody = $("#shBody");
+let mode = localStorage.getItem("apex.mode") || "race";
+let done = JSON.parse(localStorage.getItem("apex.done") || "{}");
+let current = null;
+
+function setMode(m, save = true){
+  mode = m;
+  document.body.classList.toggle("quali", m === "quali");
+  $("#tabRace").classList.toggle("on", m === "race");
+  $("#tabQuali").classList.toggle("on", m === "quali");
+  $("#tabRace").setAttribute("aria-selected", m === "race");
+  $("#tabQuali").setAttribute("aria-selected", m === "quali");
+  $("#miniRace").classList.toggle("on", m === "race");
+  $("#miniQuali").classList.toggle("on", m === "quali");
+  $("#tagMode").textContent = m === "race" ? "Corrida" : "Classificação";
+  if(save) localStorage.setItem("apex.mode", m);
+  renderList($("#q").value);
+  if(current) renderSheet(current);
 }
 
-function openSheet(i){
-  openIdx=i; fillSheet(i);
-  document.getElementById("scrim").classList.add("show");
-  document.getElementById("sheet").classList.add("show");
-  document.getElementById("sbody").scrollTop=0;
-  document.body.style.overflow="hidden";
+function gauge(df){
+  let h = '<span class="gauge">';
+  for(let i = 1; i <= 5; i++) h += `<i class="${i <= df ? "on" : ""}"></i>`;
+  return h + "</span>";
+}
+
+function renderList(filter = ""){
+  const f = filter.trim().toLowerCase();
+  list.innerHTML = "";
+  let n = 0;
+  T.forEach(t => {
+    if(f && !(t.name + " " + t.sub).toLowerCase().includes(f)) return;
+    n++;
+    const s = t[mode];
+    const el = document.createElement("button");
+    el.className = "gp" + (done[t.id] ? " done" : "");
+    el.innerHTML = `
+      <span class="rnd">R${String(t.r).padStart(2,"0")}</span>
+      <span class="flag">${t.flag}</span>
+      <span class="nm"><b>${t.name}</b><small>${t.sub}</small></span>
+      <span class="df">
+        <span class="wings">${s.fw}<em>/</em>${s.rw}</span>
+        ${gauge(t.df)}
+      </span>
+      <span class="done-dot"></span>`;
+    el.addEventListener("click", () => openSheet(t));
+    list.appendChild(el);
+  });
+  empty.style.display = n ? "none" : "block";
+}
+
+function row(lbl, val, unit){
+  return `<div class="row"><span class="lbl">${lbl}</span><span class="val">${val}<u>${unit || ""}</u></span></div>`;
+}
+
+function renderSheet(t){
+  const s = t[mode];
+  $("#shFlag").textContent = t.flag;
+  $("#shName").textContent = t.name;
+  $("#shSub").textContent = `${t.sub} · Rodada ${t.r}`;
+  $("#tagDf").textContent = DF_LABEL[t.df];
+  shBody.innerHTML = `
+    <div class="sec"><h3>Aerodinâmica</h3><div class="card">
+      ${row("Asa dianteira", s.fw)}
+      ${row("Asa traseira", s.rw)}
+    </div></div>
+    <div class="sec"><h3>Transmissão</h3><div class="card">
+      ${row("Diferencial (aceleração ativa)", K.don, "%")}
+      ${row("Diferencial (aceleração inativa)", s.doff, "%")}
+    </div></div>
+    <div class="sec"><h3>Geometria da suspensão</h3><div class="card">
+      ${row("Cambagem dianteira", K.cf.toFixed(2), "°")}
+      ${row("Cambagem traseira", K.cr.toFixed(2), "°")}
+      ${row("Convergência dianteira", K.tf.toFixed(2), "°")}
+      ${row("Convergência traseira", K.tr.toFixed(2), "°")}
+    </div></div>
+    <div class="sec"><h3>Suspensão</h3><div class="card">
+      ${row("Suspensão dianteira", s.sf)}
+      ${row("Suspensão traseira", s.sr)}
+      ${row("Barra estabiliz. dianteira", s.af)}
+      ${row("Barra estabiliz. traseira", s.ar)}
+      ${row("Altura dianteira", s.hf)}
+      ${row("Altura traseira", s.hr)}
+    </div></div>
+    <div class="sec"><h3>Freios</h3><div class="card">
+      ${row("Balanceamento do freio dianteiro", s.bb, "%")}
+      ${row("Pressão dos freios", K.bp, "%")}
+    </div></div>
+    <div class="sec"><h3>Pneus</h3><div class="card">
+      ${row("Pressão dianteira", s.pf.toFixed(1), "psi")}
+      ${row("Pressão traseira", s.pr.toFixed(1), "psi")}
+    </div></div>
+    <div class="note"><b>Dica de pista</b>${t.tip}</div>
+    <div class="note"><b>Estratégia</b>${t.strat}</div>
+    <div class="actions">
+      <button class="btn copy" id="btnCopy">Copiar setup</button>
+      <button class="btn mark ${done[t.id] ? "on" : ""}" id="btnMark">${done[t.id] ? "✓ Aplicado" : "Marcar aplicado"}</button>
+    </div>
+    <div class="src">${SRC_LABEL[t.src]}</div>`;
+  $("#btnCopy").addEventListener("click", () => copySetup(t));
+  $("#btnMark").addEventListener("click", () => toggleDone(t));
+}
+
+function openSheet(t){
+  current = t;
+  renderSheet(t);
+  overlay.classList.add("open");
+  sheet.classList.add("open");
+  document.body.style.overflow = "hidden";
 }
 function closeSheet(){
-  openIdx=null;
-  document.getElementById("scrim").classList.remove("show");
-  document.getElementById("sheet").classList.remove("show");
-  document.body.style.overflow="";
+  current = null;
+  overlay.classList.remove("open");
+  sheet.classList.remove("open");
+  document.body.style.overflow = "";
 }
 
-/* ---------- copiar ---------- */
-function plain(s){
-  const p=v=>v+"%", d=v=>v.toFixed(2)+"°", t=v=>v.toFixed(1)+" psi";
-  return [
-   "AERODINÂMICA",
-   "  Asa dianteira: "+s.fw,
-   "  Asa traseira: "+s.rw,
-   "TRANSMISSÃO",
-   "  Diferencial aceleração ativa: "+p(s.diffOn),
-   "  Diferencial aceleração inativa: "+p(s.diffOff),
-   "GEOMETRIA DA SUSPENSÃO",
-   "  Cambagem dianteira: "+d(s.camberF),
-   "  Cambagem traseira: "+d(s.camberR),
-   "  Convergência dianteira: "+d(s.toeF),
-   "  Convergência traseira: "+d(s.toeR),
-   "SUSPENSÃO",
-   "  Suspensão dianteira: "+s.suspF,
-   "  Suspensão traseira: "+s.suspR,
-   "  Barra estabilizadora dianteira: "+s.arbF,
-   "  Barra estabilizadora traseira: "+s.arbR,
-   "  Altura dianteira: "+s.rideF,
-   "  Altura traseira: "+s.rideR,
-   "FREIOS",
-   "  Balanceamento do freio dianteiro: "+p(s.brakeBias),
-   "  Pressão dos freios: "+p(s.brakePressure),
-   "PNEUS",
-   "  Pressão dianteira: "+t(s.tyreF),
-   "  Pressão traseira: "+t(s.tyreR),
-  ].join("\n");
+function copySetup(t){
+  const s = t[mode];
+  const m = mode === "race" ? "CORRIDA" : "CLASSIFICAÇÃO";
+  const txt =
+`${t.name.toUpperCase()} · ${m} · SECO
+Asa dianteira: ${s.fw}
+Asa traseira: ${s.rw}
+Diferencial (aceleração ativa): ${K.don}%
+Diferencial (aceleração inativa): ${s.doff}%
+Cambagem dianteira: ${K.cf.toFixed(2)}
+Cambagem traseira: ${K.cr.toFixed(2)}
+Convergência dianteira: ${K.tf.toFixed(2)}
+Convergência traseira: ${K.tr.toFixed(2)}
+Suspensão dianteira: ${s.sf}
+Suspensão traseira: ${s.sr}
+Barra estabiliz. dianteira: ${s.af}
+Barra estabiliz. traseira: ${s.ar}
+Altura dianteira: ${s.hf}
+Altura traseira: ${s.hr}
+Balanceamento do freio dianteiro: ${s.bb}%
+Pressão dos freios: ${K.bp}%
+Pressão dianteira: ${s.pf.toFixed(1)} psi
+Pressão traseira: ${s.pr.toFixed(1)} psi`;
+  const ok = () => toast("Setup copiado");
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(ok).catch(() => fallbackCopy(txt, ok));
+  } else fallbackCopy(txt, ok);
 }
-function copySetup(i){
-  const t=TRACKS[i], s=(mode==="wet")?t.wet:t.dry;
-  const head=`${t.gp} — ${t.circuit}\nF1 25 · ${(mode==="wet")?"CHUVA":"PISTA SECA"} · Controle (TC + ABS, câmbio manual)\n\n`;
-  const txt=head+plain(s);
-  const done=()=>{const el=document.getElementById("toast");el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1600);};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallback(txt,done));}
-  else fallback(txt,done);
-}
-function fallback(txt,done){
-  const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
-  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);done();
+function fallbackCopy(txt, ok){
+  const ta = document.createElement("textarea");
+  ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); ok(); }catch(e){}
+  document.body.removeChild(ta);
 }
 
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
-render();
+function toggleDone(t){
+  done[t.id] = !done[t.id];
+  if(!done[t.id]) delete done[t.id];
+  localStorage.setItem("apex.done", JSON.stringify(done));
+  renderSheet(t);
+  renderList($("#q").value);
+}
+
+let toastTimer;
+function toast(msg){
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 1600);
+}
+
+$("#tabRace").addEventListener("click", () => setMode("race"));
+$("#tabQuali").addEventListener("click", () => setMode("quali"));
+$("#miniRace").addEventListener("click", () => setMode("race"));
+$("#miniQuali").addEventListener("click", () => setMode("quali"));
+$("#shClose").addEventListener("click", closeSheet);
+overlay.addEventListener("click", closeSheet);
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeSheet(); });
+$("#q").addEventListener("input", e => renderList(e.target.value));
+
+setMode(mode, false);
 </script>
 </body>
 </html>
