@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>APEX · Setups F1 26</title>
-<meta name="description" content="Setups de pista seca para todos os GPs do F1 26 (2026 Season Pack). Corrida e classificação.">
+<meta name="description" content="Setups de volante para todos os GPs do F1 25: 2026 Season Pack. Corrida, chuva e classificação.">
 <meta name="theme-color" content="#0B0D10">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,6 +23,7 @@
   --txt:#EDF1F4;
   --mut:#8C96A3;
   --race:#21D07A;
+  --wet:#3AA0FF;
   --quali:#A45CFF;
   --accent:var(--race);
   --radius:14px;
@@ -38,6 +39,7 @@ body{
   padding-bottom:env(safe-area-inset-bottom);
   overscroll-behavior-y:none;
 }
+body.wet{--accent:var(--wet)}
 body.quali{--accent:var(--quali)}
 
 /* ---------- Header ---------- */
@@ -56,12 +58,12 @@ header{
 .brand span{font-family:var(--mono);font-size:10.5px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
 
 .tabs{
-  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;
   background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:5px;
 }
 .tabs button{
   appearance:none;border:0;background:transparent;color:var(--mut);
-  font-family:var(--disp);font-weight:600;font-size:16px;letter-spacing:.12em;
+  font-family:var(--disp);font-weight:600;font-size:15px;letter-spacing:.06em;
   padding:10px 0;border-radius:9px;cursor:pointer;transition:background .2s,color .2s;
 }
 .tabs button.on{background:var(--accent);color:#0B0D10}
@@ -81,9 +83,10 @@ header{
 /* ---------- GP list ---------- */
 .list{padding:8px 16px 96px;display:flex;flex-direction:column;gap:8px}
 .gp{
-  display:flex;align-items:center;gap:12px;
+  display:flex;align-items:center;gap:12px;width:100%;
   background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
   padding:12px 14px;cursor:pointer;transition:border-color .15s;
+  color:var(--txt);font:inherit;text-align:left;appearance:none;
 }
 .gp:active{border-color:var(--accent)}
 .gp .rnd{
@@ -93,12 +96,13 @@ header{
 .gp .nm{flex:1;min-width:0}
 .gp .nm b{
   display:block;font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:.05em;
-  text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--txt);
 }
 .gp .nm small{color:var(--mut);font-size:12px}
 .gp .df{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
 .gp .df .wings{font-family:var(--mono);font-size:12.5px;color:var(--txt)}
 .gp .df .wings em{font-style:normal;color:var(--mut)}
+.gp .df .est{font-family:var(--mono);font-size:9.5px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
 .gauge{display:flex;gap:2.5px}
 .gauge i{width:9px;height:4px;border-radius:2px;background:var(--line)}
 .gauge i.on{background:var(--accent)}
@@ -137,17 +141,23 @@ header{
 }
 .tag.hot{border-color:var(--accent);color:var(--accent)}
 .mode-mini{
-  display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:14px;
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:14px;
   background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px;
 }
 .mode-mini button{
   appearance:none;border:0;background:transparent;color:var(--mut);
-  font-family:var(--disp);font-weight:600;font-size:14px;letter-spacing:.1em;
+  font-family:var(--disp);font-weight:600;font-size:14px;letter-spacing:.06em;
   padding:8px 0;border-radius:7px;cursor:pointer;
 }
 .mode-mini button.on{background:var(--accent);color:#0B0D10}
 
 .sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 18px 18px}
+.origin{
+  margin-top:14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:10px;padding:10px 12px;font-size:13px;color:#C6CDD6;
+}
+.origin b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:3px}
+.origin a{color:var(--accent);text-decoration:none;font-family:var(--mono);font-size:11.5px}
 .sec{margin-top:16px}
 .sec h3{
   display:flex;align-items:center;gap:8px;
@@ -172,7 +182,6 @@ header{
 }
 .note b{color:var(--accent);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:4px}
 .note + .note{margin-top:8px}
-.src{margin-top:10px;font-family:var(--mono);font-size:10.5px;color:var(--mut);letter-spacing:.05em;text-align:center}
 
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .btn{
@@ -191,7 +200,7 @@ header{
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-footer{padding:0 16px 28px;text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--mut);letter-spacing:.05em}
+footer{padding:0 16px 28px;text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--mut);letter-spacing:.05em;line-height:1.6}
 
 @media (prefers-reduced-motion: reduce){
   *{transition:none !important;animation:none !important}
@@ -208,11 +217,12 @@ footer{padding:0 16px 28px;text-align:center;font-family:var(--mono);font-size:1
 <header>
   <div class="brand">
     <h1>APE<span class="x">X</span></h1>
-    <span>F1 26 · Pista seca · 24 GPs</span>
+    <span>F1 26 · Volante · 25 GPs</span>
   </div>
   <div class="tabs" role="tablist" aria-label="Tipo de setup">
-    <button id="tabRace" class="on" role="tab" aria-selected="true">Corrida</button>
-    <button id="tabQuali" role="tab" aria-selected="false">Classificação</button>
+    <button id="tab-race" class="on" role="tab" aria-selected="true">Corrida</button>
+    <button id="tab-wet" role="tab" aria-selected="false">Chuva</button>
+    <button id="tab-quali" role="tab" aria-selected="false">Classificação</button>
   </div>
   <div class="sector-strip" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i></div>
 </header>
@@ -224,7 +234,7 @@ footer{padding:0 16px 28px;text-align:center;font-family:var(--mono);font-size:1
 <main class="list" id="list"></main>
 <div class="empty" id="empty">Nenhum GP encontrado.</div>
 
-<footer>Base: setups SRS pós atualização de handling do 2026 Season Pack · feitos no volante</footer>
+<footer>Fonte: F1Laps · F1 25 com 2026 Season Pack (F1 26)<br>Dados coletados em 01/12/2026</footer>
 
 <div class="overlay" id="overlay"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Setup do GP">
@@ -237,12 +247,13 @@ footer{padding:0 16px 28px;text-align:center;font-family:var(--mono);font-size:1
     </div>
     <div class="tags">
       <span class="tag hot" id="tagDf">Sustentação</span>
-      <span class="tag">☀ Pista seca</span>
+      <span class="tag" id="tagCond">☀ Pista seca</span>
       <span class="tag" id="tagMode">Corrida</span>
     </div>
     <div class="mode-mini">
-      <button id="miniRace" class="on">Corrida</button>
-      <button id="miniQuali">Classificação</button>
+      <button id="mini-race" class="on">Corrida</button>
+      <button id="mini-wet">Chuva</button>
+      <button id="mini-quali">Classificação</button>
     </div>
   </div>
   <div class="sheet-body" id="shBody"></div>
@@ -253,158 +264,235 @@ footer{padding:0 16px 28px;text-align:center;font-family:var(--mono);font-size:1
 <script>
 /* =====================================================================
    DADOS · edite aqui para atualizar setups
-   Ordem dos campos igual à tela do jogo:
-   fw asa diant · rw asa tras · don dif. aceleração ativa % · doff dif. aceleração inativa %
-   cf/cr cambagem ° · tf/tr convergência ° · sf/sr suspensão · af/ar barra estabiliz.
-   hf/hr altura · bb balanceamento freio diant % · bp pressão freios % · pf/pr pneus psi
-   src: 1 = base SRS verificada · 0 = meta calibrado (mesmo template SRS)
+   Cada setup é uma lista na ordem da tela do jogo:
+   [asa diant, asa tras, dif. aceleração ativa %, dif. aceleração inativa %,
+    cambagem diant, cambagem tras, convergência diant, convergência tras,
+    suspensão diant, suspensão tras, barra diant, barra tras, altura diant, altura tras,
+    pressão dos freios %, balanceamento do freio diant %,
+    pneu diant dir, pneu diant esq, pneu tras dir, pneu tras esq (psi)]
+   race  = consenso (mediana) dos 100 setups mais rápidos no seco · F1Laps Meta Setup
+   wet   = consenso dos mais rápidos na chuva · wetEst:true = estimado (poucos dados)
+   quali = setup da volta mais rápida confirmada no volante, TC desligado
+   n     = [setups de seco, setups de chuva] na base do F1Laps
+   r:0   = pista extra, fora do calendário 2026
 ===================================================================== */
-const K = { don:80, cf:-3.50, cr:-2.00, tf:0.00, tr:0.10, bp:100 };
 const T = [
-{r:1, id:"aus", flag:"🇦🇺", name:"GP da Austrália", sub:"Melbourne · Albert Park", df:3, src:0,
- race:{fw:42,rw:26,doff:35,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:26.0,pr:22.0},
- quali:{fw:44,rw:26,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:26.0,pr:22.0},
+{r:1,id:"aus",flag:"🇦🇺",name:"GP da Austrália",sub:"Melbourne · Albert Park",df:3,n:[2940,137],wetEst:false,
+ race:[25,25,70,45,-3.5,-2.0,0.0,0.11,37,16,12,9,22,48,100,56,26.0,26.0,21.3,21.3],
+ wet:[27,24,70,45,-3.5,-2.0,0.0,0.11,37,11,11,8,22,48,100,56,26.0,26.0,21.3,21.3],
+ quali:[35,22,65,15,-3.5,-2.0,0.0,0.1,41,1,1,7,22,46,100,55,29.0,29.5,24.5,25.0],
+ q:{u:"Devisgacha",t:"1:17.464",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/australia/11b4a099-60d9-4d16-a05e-011b05b94e90/"},
  tip:"Curvas rápidas e fluidas. Saída limpa da T12 e T13 define a reta final.",
  strat:"1 parada · Médio para Duro · pit por volta da volta 14 a 17."},
-{r:2, id:"chn", flag:"🇨🇳", name:"GP da China", sub:"Xangai · Shanghai International", df:3, src:0,
- race:{fw:42,rw:26,doff:35,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:25.0,pr:21.5},
- quali:{fw:44,rw:26,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:25.0,pr:21.5},
+{r:2,id:"chn",flag:"🇨🇳",name:"GP da China",sub:"Xangai · Shanghai International",df:4,n:[2411,213],wetEst:false,
+ race:[41,26,80,50,-3.5,-2.0,0.0,0.1,41,18,2,9,22,44,100,56,26.0,26.9,22.0,22.6],
+ wet:[35,28,75,50,-3.5,-2.0,0.0,0.1,38,16,6,9,22,47,100,56,25.5,26.6,22.0,22.3],
+ quali:[50,35,100,50,-3.5,-2.0,0.0,0.1,41,32,1,9,22,40,100,55,29.5,29.5,23.0,23.0],
+ q:{u:"Ox",t:"1:32.596",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/china/d60746fb-14b5-476f-831d-7ee3f0795a1c/"},
  tip:"O caracol da T1 e T2 castiga o pneu dianteiro. Entrada paciente, acelera tarde.",
  strat:"1 parada · Médio para Duro · cuide da temperatura dos dianteiros."},
-{r:3, id:"jpn", flag:"🇯🇵", name:"GP do Japão", sub:"Suzuka · Suzuka Circuit", df:4, src:0,
- race:{fw:46,rw:32,doff:33,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.5,pr:21.5},
- quali:{fw:48,rw:32,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.5,pr:21.5},
+{r:3,id:"jpn",flag:"🇯🇵",name:"GP do Japão",sub:"Suzuka · Suzuka Circuit",df:4,n:[1642,63],wetEst:false,
+ race:[40,22,100,40,-3.5,-2.0,0.0,0.1,41,13,5,11,23,46,100,56,27.5,27.5,22.0,22.0],
+ wet:[28,24,60,45,-3.5,-2.0,0.01,0.12,37,15,10,9,24,49,99,57,27.5,27.5,21.3,21.3],
+ quali:[30,32,90,40,-3.5,-2.0,0.0,0.1,41,9,10,19,22,46,100,54,28.8,28.8,26.5,26.5],
+ q:{u:"hilayperuma",t:"1:28.602",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/japan/df6c1d0f-3169-4723-a567-7f242ef16d00/"},
  tip:"Os esses do setor 1 pedem aero e ritmo. Não brigue com o volante, flua.",
  strat:"1 parada · Médio para Duro · desgaste alto do dianteiro esquerdo."},
-{r:4, id:"brn", flag:"🇧🇭", name:"GP do Bahrein", sub:"Sakhir · Bahrain International", df:3, src:0,
- race:{fw:42,rw:24,doff:38,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:58,pf:25.0,pr:21.0},
- quali:{fw:44,rw:24,doff:33,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:58,pf:25.0,pr:21.0},
+{r:4,id:"brn",flag:"🇧🇭",name:"GP do Bahrein",sub:"Sakhir · Bahrain International",df:4,n:[1919,7],wetEst:true,
+ race:[39,27,90,40,-3.5,-2.0,0.0,0.1,37,11,10,10,21,47,100,56,25.0,25.0,21.3,21.5],
+ wet:[36,27,70,45,-3.5,-2.0,0.0,0.1,35,13,14,9,22,48,100,56,24.4,24.4,21.1,21.3],
+ quali:[50,31,100,20,-3.5,-2.0,0.0,0.1,41,41,10,10,19,40,100,56,29.5,29.5,20.5,20.5],
+ q:{u:"Ethan24",t:"1:28.441",tc:"desligado",abs:"ligado",url:"https://www.f1laps.com/f1-26/setups/bahrain/0b832885-dac3-4109-8a5f-47d16d422466/"},
  tip:"Pista de tração e freada forte. Curto na saída das lentas pra poupar traseira.",
  strat:"1 a 2 paradas · traseiros sofrem · Médio, Duro e reavalie."},
-{r:5, id:"sau", flag:"🇸🇦", name:"GP da Arábia Saudita", sub:"Jidá · Jeddah Corniche", df:2, src:0,
- race:{fw:40,rw:22,doff:36,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:26.0,pr:22.0},
- quali:{fw:42,rw:22,doff:31,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:26.0,pr:22.0},
+{r:5,id:"sau",flag:"🇸🇦",name:"GP da Arábia Saudita",sub:"Jidá · Jeddah Corniche",df:2,n:[1317,5],wetEst:true,
+ race:[20,10,100,30,-3.5,-2.0,0.0,0.1,41,10,5,8,22,45,100,56,28.0,27.3,21.7,21.7],
+ wet:[17,10,80,35,-3.5,-2.0,0.0,0.1,39,12,9,7,23,46,100,56,27.4,26.7,21.5,21.5],
+ quali:[50,0,100,25,-3.5,-2.0,0.0,0.1,41,5,1,1,22,45,99,56,29.5,29.5,21.5,21.5],
+ q:{u:"Mattdb96",t:"1:29.499",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/saudi_arabia/b8552156-1d91-442a-9989-d87cb591a531/"},
  tip:"Rua mais rápida do jogo. Confiança nas cegas, muro perdoa zero.",
  strat:"1 parada · Médio para Duro · safety car muda tudo aqui."},
-{r:6, id:"mia", flag:"🇺🇸", name:"GP de Miami", sub:"Miami · Miami International", df:2, src:0,
- race:{fw:38,rw:20,doff:36,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:26.5,pr:22.5},
- quali:{fw:40,rw:20,doff:31,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:26.5,pr:22.5},
+{r:6,id:"mia",flag:"🇺🇸",name:"GP de Miami",sub:"Miami · Miami International",df:3,n:[1679,156],wetEst:false,
+ race:[33,20,100,45,-3.5,-2.0,0.0,0.1,41,4,1,12,24,49,100,57,26.0,26.0,21.2,21.2],
+ wet:[25,16,70,50,-3.5,-2.0,0.0,0.1,40,10,7,10,23,48,100,57,26.0,26.0,21.5,21.5],
+ quali:[50,24,100,50,-3.5,-2.0,0.0,0.1,41,1,1,15,25,50,100,57,26.0,26.0,20.5,20.5],
+ q:{u:"Ethan24",t:"1:26.805",tc:"desligado",abs:"ligado",url:"https://www.f1laps.com/f1-26/setups/miami/14d4bcbf-8721-4764-b4e1-29b5b7bba084/"},
  tip:"Setor final lento e travado depois de retas longas. Freie reto na T17.",
  strat:"1 parada · Médio para Duro · pit por volta da volta 15 a 18."},
-{r:7, id:"can", flag:"🇨🇦", name:"GP do Canadá", sub:"Montreal · Gilles Villeneuve", df:2, src:0,
- race:{fw:36,rw:18,doff:40,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:58,pf:26.5,pr:22.5},
- quali:{fw:38,rw:18,doff:35,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:58,pf:26.5,pr:22.5},
+{r:7,id:"can",flag:"🇨🇦",name:"GP do Canadá",sub:"Montreal · Gilles Villeneuve",df:4,n:[1914,138],wetEst:false,
+ race:[39,24,90,35,-3.5,-2.0,0.0,0.1,38,10,6,8,21,46,100,56,24.3,24.3,21.5,21.5],
+ wet:[37,25,70,35,-3.5,-2.0,0.0,0.1,38,10,6,8,21,46,100,56,24.4,24.5,21.5,21.5],
+ quali:[37,25,65,20,-3.5,-2.0,0.0,0.1,41,1,1,7,23,46,100,56,27.0,27.5,24.5,25.0],
+ q:{u:"Devisgacha",t:"1:09.852",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/canada/a85a7ab3-662c-4608-aa7c-326763231fdd/"},
  tip:"Ataque as zebras das chicanes, mas respeite o Muro dos Campeões.",
  strat:"1 parada · Médio para Duro · freios esquentam, gerencie."},
-{r:8, id:"mon", flag:"🇲🇨", name:"GP de Mônaco", sub:"Monte Carlo · Circuit de Monaco", df:5, src:0,
- race:{fw:50,rw:44,doff:30,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:56,pf:23.5,pr:21.0},
- quali:{fw:50,rw:46,doff:30,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:56,pf:23.5,pr:21.0},
+{r:8,id:"mon",flag:"🇲🇨",name:"GP de Mônaco",sub:"Monte Carlo · Circuit de Monaco",df:5,n:[1284,49],wetEst:false,
+ race:[50,50,75,30,-3.5,-2.0,0.0,0.1,37,5,3,7,22,51,100,56,23.5,23.5,20.5,20.5],
+ wet:[50,50,70,30,-3.5,-2.0,0.0,0.1,35,5,4,5,24,50,100,56,24.4,24.4,20.5,20.5],
+ quali:[50,50,65,15,-3.5,-2.0,0.0,0.1,41,1,1,12,23,48,100,55,29.0,29.5,22.5,23.0],
+ q:{u:"Devisgacha",t:"1:11.041",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/monaco/93218569-52f0-4a3b-930c-54ec6d71ea5f/"},
  tip:"Classificação vale mais que a corrida. Aqui a volta de quali é tudo.",
  strat:"1 parada · Médio para Duro · ultrapassar é quase impossível, posição de pista manda."},
-{r:9, id:"esp", flag:"🇪🇸", name:"GP da Espanha", sub:"Barcelona · Catalunya", df:4, src:0,
- race:{fw:46,rw:30,doff:34,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.5,pr:21.5},
- quali:{fw:48,rw:30,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.5,pr:21.5},
+{r:9,id:"esp",flag:"🇪🇸",name:"GP de Barcelona",sub:"Barcelona · Catalunya",df:4,n:[1150,50],wetEst:false,
+ race:[40,31,80,40,-3.5,-2.0,0.0,0.1,41,17,11,12,22,47,100,56,24.2,24.2,20.9,20.9],
+ wet:[40,32,75,40,-3.5,-2.0,0.0,0.1,39,16,14,12,22,46,100,56,24.2,24.2,20.9,20.9],
+ quali:[41,32,100,20,-3.5,-2.0,0.0,0.1,38,2,6,21,20,43,100,52,29.5,29.5,20.5,20.5],
+ q:{u:"Coop",t:"1:13.740",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/spain/3487dad8-d4be-4eac-98a2-649e0bf367e0/"},
  tip:"T3 e T9 são longas e carregam o dianteiro. Gerencie temperatura desde cedo.",
  strat:"1 a 2 paradas · desgaste alto · Médio, Duro e monitore."},
-{r:10, id:"aut", flag:"🇦🇹", name:"GP da Áustria", sub:"Spielberg · Red Bull Ring", df:2, src:1,
- race:{fw:40,rw:20,doff:35,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:25.5,pr:21.5},
- quali:{fw:42,rw:20,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:25.5,pr:21.5},
+{r:10,id:"aut",flag:"🇦🇹",name:"GP da Áustria",sub:"Spielberg · Red Bull Ring",df:3,n:[1622,123],wetEst:false,
+ race:[35,18,80,35,-3.5,-2.0,0.0,0.1,41,17,11,10,22,47,100,57,24.4,24.4,21.5,21.5],
+ wet:[29,18,80,40,-3.5,-2.0,0.0,0.1,38,17,11,10,22,49,100,57,24.3,24.3,21.5,21.5],
+ quali:[35,19,70,15,-3.5,-2.0,0.0,0.1,41,5,1,10,23,48,100,53,28.5,29.0,24.5,25.0],
+ q:{u:"Devisgacha",t:"1:04.887",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/austria/2b4a7374-732c-4a1a-8810-1bcc0403ad62/"},
  tip:"Saída limpa da T1 e T3 alimenta as retas. Limites de pista são rígidos.",
  strat:"1 parada · Médio para Duro · pit entre a volta 9 e 11."},
-{r:11, id:"gbr", flag:"🇬🇧", name:"GP da Grã-Bretanha", sub:"Silverstone Circuit", df:4, src:0,
- race:{fw:44,rw:30,doff:34,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.5,pr:21.5},
- quali:{fw:46,rw:30,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.5,pr:21.5},
+{r:11,id:"gbr",flag:"🇬🇧",name:"GP da Grã-Bretanha",sub:"Silverstone Circuit",df:3,n:[1611,110],wetEst:false,
+ race:[37,23,90,35,-3.5,-2.0,0.0,0.1,41,11,5,8,21,48,100,57,27.0,27.0,21.5,21.5],
+ wet:[31,25,80,40,-3.5,-2.0,0.0,0.1,41,16,10,8,22,48,100,57,24.9,26.2,21.3,21.3],
+ quali:[12,0,100,25,-3.5,-2.0,0.01,0.1,41,1,5,18,21,40,100,53,29.5,29.5,26.5,26.5],
+ q:{u:"Coop",t:"1:27.704",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/silverstone/58596dd5-c0f1-4a4b-8df2-3a5eba73d844/"},
  tip:"Copse e Maggotts-Becketts pedem compromisso total. Aero estável vale ouro.",
  strat:"1 parada · Médio para Duro · vento muda o carro aqui."},
-{r:12, id:"bel", flag:"🇧🇪", name:"GP da Bélgica", sub:"Spa-Francorchamps", df:2, src:0,
- race:{fw:34,rw:16,doff:36,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:26.5,pr:22.5},
- quali:{fw:36,rw:16,doff:31,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:26.5,pr:22.5},
+{r:12,id:"bel",flag:"🇧🇪",name:"GP da Bélgica",sub:"Spa-Francorchamps",df:1,n:[1220,79],wetEst:false,
+ race:[12,2,100,35,-3.5,-2.0,0.0,0.1,40,9,6,9,23,47,100,57,26.9,27.1,22.5,22.5],
+ wet:[12,5,60,45,-3.5,-2.0,0.02,0.1,38,10,10,9,23,48,100,57,24.5,24.5,21.5,21.5],
+ quali:[7,2,100,30,-3.5,-2.0,0.02,0.13,40,1,5,20,22,40,100,53,29.5,29.5,26.5,26.5],
+ q:{u:"Coop",t:"1:43.501",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/spa/0156ef4c-d419-44b8-874b-d7b97ffba9b3/"},
  tip:"Compromisso: setor 1 e 3 querem asa baixa, setor 2 quer grip. Eau Rouge flat.",
  strat:"1 parada · Médio para Duro · vácuo forte na Kemmel."},
-{r:13, id:"hun", flag:"🇭🇺", name:"GP da Hungria", sub:"Budapeste · Hungaroring", df:5, src:0,
- race:{fw:48,rw:38,doff:32,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:56,pf:24.0,pr:21.0},
- quali:{fw:50,rw:38,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:56,pf:24.0,pr:21.0},
+{r:13,id:"hun",flag:"🇭🇺",name:"GP da Hungria",sub:"Budapeste · Hungaroring",df:5,n:[775,49],wetEst:false,
+ race:[50,45,100,30,-3.5,-2.0,0.0,0.1,41,13,3,12,21,45,100,57,27.6,28.0,21.7,21.7],
+ wet:[46,39,65,45,-3.5,-2.0,0.0,0.1,38,17,10,10,22,48,100,57,26.0,26.0,21.3,21.3],
+ quali:[50,50,100,20,-3.5,-2.0,0.0,0.1,41,41,3,21,20,43,100,58,28.0,28.0,23.5,23.5],
+ q:{u:"zancamernik1",t:"1:16.117",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/hungary/95d96bdb-260e-4814-b608-13a484c50c0b/"},
  tip:"Kart gigante: curva atrás de curva. Rotação e tração acima de velocidade.",
  strat:"1 a 2 paradas · calor castiga · posição de pista importa muito."},
-{r:14, id:"ned", flag:"🇳🇱", name:"GP da Holanda", sub:"Zandvoort · CM.com Circuit", df:4, src:0,
- race:{fw:46,rw:34,doff:34,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.5,pr:21.5},
- quali:{fw:48,rw:34,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.5,pr:21.5},
+{r:14,id:"ned",flag:"🇳🇱",name:"GP da Holanda",sub:"Zandvoort · CM.com Circuit",df:5,n:[1280,98],wetEst:false,
+ race:[48,38,100,30,-3.5,-2.0,0.0,0.1,41,18,9,16,21,50,100,56,24.2,24.2,20.9,20.9],
+ wet:[48,38,80,35,-3.5,-2.0,0.0,0.1,39,20,15,13,22,50,100,56,24.2,24.2,20.9,20.9],
+ quali:[50,48,95,20,-3.5,-2.0,0.0,0.1,41,1,9,21,22,40,100,50,28.5,28.5,20.5,20.5],
+ q:{u:"Coop",t:"1:09.904",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/netherlands/59581b3e-1ca3-4676-93fa-6408e450ac4a/"},
  tip:"Curvas inclinadas: use o banking da T3 e da última pra carregar velocidade.",
  strat:"1 parada · Médio para Duro · pista estreita, quali decide."},
-{r:15, id:"ita", flag:"🇮🇹", name:"GP da Itália", sub:"Monza · Autodromo Nazionale", df:1, src:1,
- race:{fw:18,rw:4,doff:40,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:57,pf:29.5,pr:25.0},
- quali:{fw:20,rw:4,doff:35,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:57,pf:29.5,pr:25.0},
+{r:15,id:"ita",flag:"🇮🇹",name:"GP da Itália",sub:"Monza · Autodromo Nazionale",df:1,n:[1175,48],wetEst:false,
+ race:[14,0,95,35,-3.5,-2.0,0.0,0.1,41,4,2,15,23,48,100,57,29.5,29.5,25.0,26.5],
+ wet:[9,0,75,40,-3.5,-2.0,0.01,0.11,38,5,8,10,23,48,100,57,26.2,26.7,23.0,23.1],
+ quali:[3,0,100,20,-3.5,-2.0,0.0,0.1,41,1,8,21,20,48,100,53,29.5,29.5,26.5,26.5],
+ q:{u:"Coop",t:"1:19.388",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/monza/e60a0cc5-5687-4a8e-88d3-fb2533046446/"},
  tip:"Templo da velocidade: asa mínima. Saída da Parabolica define a volta inteira.",
  strat:"1 parada · Médio para Duro · pit entre a volta 13 e 17 · vácuo vale décimos na quali."},
-{r:16, id:"mad", flag:"🇪🇸", name:"GP de Madri", sub:"Madring · Circuito de Madrid", df:3, src:2,
- race:{fw:44,rw:26,doff:36,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:25.5,pr:21.5},
- quali:{fw:46,rw:26,doff:31,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:25.5,pr:21.5},
+{r:16,id:"mad",flag:"🇪🇸",name:"GP da Espanha (Madri)",sub:"Madring · Circuito de Madrid",df:5,n:[681,23],wetEst:false,
+ race:[50,35,100,30,-3.5,-2.0,0.0,0.1,41,4,1,8,22,51,100,57,28.5,28.5,20.5,20.5],
+ wet:[50,46,75,30,-3.5,-2.0,0.0,0.1,37,9,8,6,23,49,99,56,26.5,26.5,20.5,20.5],
+ quali:[50,35,100,25,-3.5,-2.0,0.0,0.1,41,1,1,12,22,52,100,56,29.5,29.5,20.5,20.5],
+ q:{u:"GaslyJR",t:"1:30.903",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/madrid/56fe4dca-aaef-440e-913a-3e01349e8bcc/"},
  tip:"Pista nova pra todo mundo. Tração no setor 2 é onde a volta nasce. La Monumental flat.",
  strat:"1 parada · Médio para Duro · janela por volta da volta 12 a 15."},
-{r:17, id:"aze", flag:"🇦🇿", name:"GP do Azerbaijão", sub:"Baku City Circuit", df:2, src:0,
- race:{fw:28,rw:10,doff:38,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:58,pf:27.5,pr:23.5},
- quali:{fw:30,rw:10,doff:33,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:58,pf:27.5,pr:23.5},
+{r:17,id:"aze",flag:"🇦🇿",name:"GP do Azerbaijão",sub:"Baku City Circuit",df:2,n:[801,15],wetEst:false,
+ race:[18,9,80,35,-3.5,-2.0,0.0,0.1,38,14,5,4,22,46,100,57,24.3,24.3,21.5,21.5],
+ wet:[18,10,90,35,-3.5,-2.0,0.0,0.1,38,16,10,7,22,47,100,56,25.8,25.8,21.5,21.5],
+ quali:[30,0,100,30,-3.5,-2.0,0.0,0.1,39,16,5,1,22,44,100,58,24.3,24.3,21.5,21.5],
+ q:{u:"Riku",t:"1:40.527",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/azerbaijan/9d422976-dab1-4216-af82-4277ea92cdd2/"},
  tip:"Reta de 2 km + setor do castelo estreito. Freie reto, muros não negociam.",
  strat:"1 parada · Médio para Duro · alto risco de safety car, fique esperto."},
-{r:18, id:"sgp", flag:"🇸🇬", name:"GP de Singapura", sub:"Marina Bay Street Circuit", df:5, src:0,
- race:{fw:48,rw:40,doff:32,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:56,pf:23.5,pr:21.0},
- quali:{fw:50,rw:40,doff:30,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:56,pf:23.5,pr:21.0},
+{r:18,id:"sgp",flag:"🇸🇬",name:"GP de Singapura",sub:"Marina Bay Street Circuit",df:5,n:[894,64],wetEst:false,
+ race:[50,50,100,25,-3.5,-2.0,0.0,0.1,41,1,1,12,20,48,100,56,23.6,23.2,20.5,20.5],
+ wet:[50,46,70,30,-3.5,-2.0,0.0,0.11,37,4,5,8,22,48,99,56,24.2,24.2,20.9,20.9],
+ quali:[50,49,100,25,-3.4,-1.9,0.01,0.11,39,4,5,12,22,48,99,56,23.7,23.7,21.6,21.6],
+ q:{u:"MeetrsBuzz",t:"1:29.496",tc:"desligado",abs:"ligado",url:"https://www.f1laps.com/f1-26/setups/singapore/379ae94a-9388-4c4d-85fc-55dd1c475cce/"},
  tip:"Maratona urbana: 19 curvas, zero descanso. Consistência ganha de heroísmo.",
  strat:"1 parada · Médio para Duro · corrida longa, poupe o carro no início."},
-{r:19, id:"usa", flag:"🇺🇸", name:"GP dos Estados Unidos", sub:"Austin · COTA", df:3, src:0,
- race:{fw:44,rw:28,doff:35,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:25.0,pr:21.5},
- quali:{fw:46,rw:28,doff:30,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:25.0,pr:21.5},
+{r:19,id:"usa",flag:"🇺🇸",name:"GP dos Estados Unidos",sub:"Austin · COTA",df:4,n:[748,34],wetEst:false,
+ race:[44,36,80,40,-3.5,-2.0,0.0,0.1,38,11,8,8,20,46,100,56,28.0,28.0,21.9,21.9],
+ wet:[43,36,65,40,-3.5,-2.0,0.0,0.1,37,11,13,9,21,48,100,56,28.0,28.0,21.5,21.7],
+ quali:[50,40,100,50,-3.5,-2.0,0.1,0.1,41,21,11,21,19,46,100,57,26.0,26.0,20.5,20.5],
+ q:{u:"Riku",t:"1:32.942",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/usa/32ee707d-f45f-4fd5-9545-bb5d6dc3455c/"},
  tip:"Subida cega da T1 e os esses do setor 1. Pista ondulada, altura não baixa.",
  strat:"1 a 2 paradas · desgaste médio-alto · Médio para Duro."},
-{r:20, id:"mex", flag:"🇲🇽", name:"GP do México", sub:"Cidade do México · Hermanos Rodríguez", df:5, src:0,
- race:{fw:50,rw:40,doff:35,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:25.0,pr:21.5},
- quali:{fw:50,rw:42,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:25.0,pr:21.5},
- tip:"Altitude: asa máxima mas o ar rarefeito deixa o carro escorregadio mesmo assim.",
+{r:20,id:"mex",flag:"🇲🇽",name:"GP do México",sub:"Cidade do México · Hermanos Rodríguez",df:5,n:[680,20],wetEst:false,
+ race:[47,34,85,40,-3.5,-2.0,0.0,0.1,37,12,9,8,22,46,100,56,24.4,24.4,20.9,20.9],
+ wet:[42,35,90,30,-3.5,-2.0,0.0,0.1,37,11,8,8,23,48,100,56,25.0,25.0,21.5,21.5],
+ quali:[50,34,100,40,-3.5,-1.5,0.0,0.1,41,11,6,11,23,46,100,57,24.2,24.2,20.5,20.5],
+ q:{u:"Riku",t:"1:15.654",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/mexico/dab17afe-8f2f-461f-a6b7-5568224ca244/"},
+ tip:"Altitude: asa alta mas o ar rarefeito deixa o carro escorregadio mesmo assim.",
  strat:"1 parada · Médio para Duro · freios sofrem com o ar fino."},
-{r:21, id:"bra", flag:"🇧🇷", name:"GP do Brasil", sub:"Interlagos · José Carlos Pace", df:3, src:0,
- race:{fw:42,rw:26,doff:35,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:25.5,pr:21.5},
- quali:{fw:44,rw:26,doff:30,sf:40,sr:4,af:1,ar:10,hf:22,hr:47,bb:57,pf:25.5,pr:21.5},
+{r:21,id:"bra",flag:"🇧🇷",name:"GP do Brasil",sub:"Interlagos · José Carlos Pace",df:3,n:[823,29],wetEst:false,
+ race:[30,25,80,35,-3.5,-2.0,0.0,0.1,41,12,4,8,22,47,100,55,28.5,28.3,21.8,21.7],
+ wet:[35,25,65,40,-3.5,-2.0,0.0,0.1,37,16,5,8,22,48,98,56,27.5,27.5,21.7,21.7],
+ quali:[50,25,100,30,-3.5,-2.0,0.0,0.1,41,16,1,1,22,47,100,54,29.5,29.5,20.5,20.5],
+ q:{u:"Riku",t:"1:09.290",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/brazil/e4dbaa38-658a-4175-bd5c-7e18145adf7f/"},
  tip:"Casa. Saída do S do Senna e tração na Junção alimentam as duas retas.",
  strat:"1 parada · Médio para Duro · pista curta, tráfego constante."},
-{r:22, id:"lvg", flag:"🇺🇸", name:"GP de Las Vegas", sub:"Las Vegas Strip Circuit", df:1, src:0,
- race:{fw:20,rw:6,doff:40,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:57,pf:29.5,pr:26.0},
- quali:{fw:22,rw:6,doff:35,sf:40,sr:4,af:1,ar:10,hf:23,hr:47,bb:57,pf:29.5,pr:26.0},
- tip:"Frio e reto: pneu demora a aquecer. Pressão alta ajuda, primeira volta com calma.",
+{r:22,id:"lvg",flag:"🇺🇸",name:"GP de Las Vegas",sub:"Las Vegas Strip Circuit",df:1,n:[705,12],wetEst:false,
+ race:[17,3,95,45,-3.5,-2.0,0.0,0.1,39,10,7,6,23,46,100,57,25.5,25.5,22.0,21.5],
+ wet:[18,5,70,40,-3.5,-2.0,0.01,0.11,37,8,7,8,23,48,100,57,24.3,24.3,22.4,22.4],
+ quali:[1,0,100,20,-3.5,-2.0,0.0,0.1,41,6,5,21,23,48,100,54,24.5,24.5,22.0,22.0],
+ q:{u:"adamwinster92",t:"1:33.285",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/las_vegas/de72185c-4f8b-45a1-972c-da904853abb0/"},
+ tip:"Frio e reto: pneu demora a aquecer. Primeira volta com calma.",
  strat:"1 parada · Médio para Duro · aquecimento de pneu é o desafio real."},
-{r:23, id:"qat", flag:"🇶🇦", name:"GP do Catar", sub:"Losail International", df:4, src:0,
- race:{fw:46,rw:34,doff:33,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.0,pr:21.0},
- quali:{fw:48,rw:34,doff:30,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:24.0,pr:21.0},
+{r:23,id:"qat",flag:"🇶🇦",name:"GP do Catar",sub:"Losail International",df:4,n:[597,5],wetEst:true,
+ race:[45,33,90,40,-3.5,-2.0,0.0,0.1,39,11,8,10,22,47,100,56,25.6,28.0,21.3,21.5],
+ wet:[42,33,70,45,-3.5,-2.0,0.0,0.1,37,13,12,9,23,48,100,56,25.0,27.4,21.1,21.3],
+ quali:[45,35,85,35,-3.5,-2.0,0.0,0.1,37,17,15,8,24,53,100,57,24.2,24.2,20.9,20.9],
+ q:{u:"EpicArmaan",t:"1:24.364",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/qatar/bb546b4f-de3e-4b7c-b5dc-58396b7ee272/"},
  tip:"Fluida e rápida: mata pneu dianteiro. Gerencie temperatura ou pague no fim do stint.",
  strat:"1 a 2 paradas · desgaste dianteiro alto · monitore desde a volta 5."},
-{r:24, id:"abu", flag:"🇦🇪", name:"GP de Abu Dhabi", sub:"Yas Marina Circuit", df:3, src:0,
- race:{fw:42,rw:24,doff:36,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:25.5,pr:21.5},
- quali:{fw:44,rw:24,doff:31,sf:38,sr:8,af:2,ar:12,hf:21,hr:46,bb:57,pf:25.5,pr:21.5},
+{r:24,id:"abu",flag:"🇦🇪",name:"GP de Abu Dhabi",sub:"Yas Marina Circuit",df:4,n:[773,3],wetEst:true,
+ race:[46,23,100,35,-3.5,-2.0,0.0,0.1,40,13,11,6,21,46,100,56,27.5,27.5,21.3,21.3],
+ wet:[43,23,80,40,-3.5,-2.0,0.0,0.1,38,15,15,5,22,47,100,56,26.9,26.9,21.1,21.1],
+ quali:[50,23,100,20,-3.5,-2.0,0.0,0.1,41,13,18,1,21,44,100,54,27.5,27.5,20.5,20.5],
+ q:{u:"a043310",t:"1:24.657",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/abudhabi/2716d310-37d1-4d93-b882-356b34884d27/"},
  tip:"Setor final lento e técnico: tração manda. Não sacrifique saída por entrada.",
- strat:"1 parada · Médio para Duro · pit por volta da volta 14 a 17."}
+ strat:"1 parada · Médio para Duro · pit por volta da volta 14 a 17."},
+{r:0,id:"imo",flag:"🇮🇹",name:"GP da Emília-Romanha",sub:"Ímola · Enzo e Dino Ferrari",df:5,n:[349,9],wetEst:false,
+ race:[50,31,100,20,-3.5,-2.0,0.0,0.1,41,3,1,11,22,48,100,56,27.5,27.5,23.0,23.0],
+ wet:[28,25,60,50,-3.5,-2.0,0.02,0.12,37,16,15,10,23,50,100,58,24.6,24.6,21.3,21.3],
+ quali:[50,28,100,20,-3.5,-2.0,0.0,0.1,41,20,1,1,22,45,100,56,27.5,27.5,24.5,24.5],
+ q:{u:"I33011",t:"1:16.204",tc:"desligado",abs:"desligado",url:"https://www.f1laps.com/f1-26/setups/imola/baf4b4c4-67ce-4c44-92e1-cdf8cd55bb04/"},
+ tip:"Pista antiga, estreita e rápida. Variante Alta e Rivazza pedem precisão nas zebras.",
+ strat:"1 parada · Médio para Duro · ultrapassar é difícil, a classificação pesa."}
 ];
 /* ===================================================================== */
 
-const DF_LABEL = {1:"Sustentação mínima",2:"Sustentação baixo",3:"Sustentação médio",4:"Sustentação alto",5:"Sustentação máxima"};
-const SRC_LABEL = {1:"Base SRS oficial verificada (pós update de handling)",2:"Direção SRS verificada, valores calibrados no template",0:"Meta calibrado no template SRS verificado"};
+const KEYS = ["fw","rw","don","doff","cf","cr","tf","tr","sf","sr","af","ar","hf","hr","bp","bb","pfr","pfl","prr","prl"];
+const MODES = {
+  race:  { label:"Corrida",       short:"Corrida", cond:"☀ Pista seca", copy:"CORRIDA · SECO" },
+  wet:   { label:"Chuva",         short:"Chuva",   cond:"🌧 Chuva",      copy:"CORRIDA · CHUVA" },
+  quali: { label:"Classificação", short:"Classif.",cond:"☀ Pista seca", copy:"CLASSIFICAÇÃO · SECO" }
+};
+const DF_LABEL = {1:"Sustentação mínima",2:"Sustentação baixa",3:"Sustentação média",4:"Sustentação alta",5:"Sustentação máxima"};
 
 const $ = s => document.querySelector(s);
 const list = $("#list"), empty = $("#empty");
 const sheet = $("#sheet"), overlay = $("#overlay"), shBody = $("#shBody");
-let mode = localStorage.getItem("apex.mode") || "race";
-let done = JSON.parse(localStorage.getItem("apex.done") || "{}");
+let mode = localStorage.getItem("apex.mode");
+if(!MODES[mode]) mode = "race";
+let done = {};
+try{ done = JSON.parse(localStorage.getItem("apex.done") || "{}"); }catch(e){ done = {}; }
 let current = null;
+
+function setup(t, m){
+  const a = t[m], s = {};
+  KEYS.forEach((k, i) => s[k] = a[i]);
+  return s;
+}
+const f2 = x => Number(x).toFixed(2);
+const f1 = x => Number(x).toFixed(1);
 
 function setMode(m, save = true){
   mode = m;
+  document.body.classList.toggle("wet", m === "wet");
   document.body.classList.toggle("quali", m === "quali");
-  $("#tabRace").classList.toggle("on", m === "race");
-  $("#tabQuali").classList.toggle("on", m === "quali");
-  $("#tabRace").setAttribute("aria-selected", m === "race");
-  $("#tabQuali").setAttribute("aria-selected", m === "quali");
-  $("#miniRace").classList.toggle("on", m === "race");
-  $("#miniQuali").classList.toggle("on", m === "quali");
-  $("#tagMode").textContent = m === "race" ? "Corrida" : "Classificação";
-  if(save) localStorage.setItem("apex.mode", m);
+  Object.keys(MODES).forEach(k => {
+    const on = k === m;
+    $("#tab-" + k).classList.toggle("on", on);
+    $("#tab-" + k).setAttribute("aria-selected", on);
+    $("#mini-" + k).classList.toggle("on", on);
+  });
+  $("#tagMode").textContent = m === "quali" ? "Classificação" : "Corrida";
+  $("#tagCond").textContent = MODES[m].cond;
+  if(save){ try{ localStorage.setItem("apex.mode", m); }catch(e){} }
   renderList($("#q").value);
   if(current) renderSheet(current);
 }
@@ -414,6 +502,7 @@ function gauge(df){
   for(let i = 1; i <= 5; i++) h += `<i class="${i <= df ? "on" : ""}"></i>`;
   return h + "</span>";
 }
+const rndLabel = t => t.r ? "R" + String(t.r).padStart(2, "0") : "EX";
 
 function renderList(filter = ""){
   const f = filter.trim().toLowerCase();
@@ -422,16 +511,16 @@ function renderList(filter = ""){
   T.forEach(t => {
     if(f && !(t.name + " " + t.sub).toLowerCase().includes(f)) return;
     n++;
-    const s = t[mode];
+    const s = setup(t, mode);
     const el = document.createElement("button");
     el.className = "gp" + (done[t.id] ? " done" : "");
     el.innerHTML = `
-      <span class="rnd">R${String(t.r).padStart(2,"0")}</span>
+      <span class="rnd">${rndLabel(t)}</span>
       <span class="flag">${t.flag}</span>
       <span class="nm"><b>${t.name}</b><small>${t.sub}</small></span>
       <span class="df">
         <span class="wings">${s.fw}<em>/</em>${s.rw}</span>
-        ${gauge(t.df)}
+        ${mode === "wet" && t.wetEst ? '<span class="est">estimado</span>' : gauge(t.df)}
       </span>
       <span class="done-dot"></span>`;
     el.addEventListener("click", () => openSheet(t));
@@ -444,26 +533,41 @@ function row(lbl, val, unit){
   return `<div class="row"><span class="lbl">${lbl}</span><span class="val">${val}<u>${unit || ""}</u></span></div>`;
 }
 
+function origin(t){
+  const nf = x => x.toLocaleString("pt-BR");
+  if(mode === "race") return `<div class="origin"><b>De onde vem</b>Consenso dos 100 setups mais rápidos no seco (mediana de cada ajuste). Base com ${nf(t.n[0])} setups no F1Laps. O F1Laps não separa volante de controle nesse consenso.</div>`;
+  if(mode === "wet" && !t.wetEst) return `<div class="origin"><b>De onde vem</b>Consenso dos setups mais rápidos na chuva. Base com ${nf(t.n[1])} setups de chuva no F1Laps${t.n[1] < 30 ? " (base pequena, trate como ponto de partida)" : ""}.</div>`;
+  if(mode === "wet") return `<div class="origin"><b>Estimado</b>Só ${t.n[1]} setups de chuva nessa pista, pouco para um consenso. Este é o setup de seco com o ajuste médio que os mais rápidos fazem na chuva nas outras 21 pistas.</div>`;
+  return `<div class="origin"><b>Volta mais rápida no volante</b>${t.q.t} · ${t.q.u} · TC ${t.q.tc} · ABS ${t.q.abs}<br><a href="${t.q.url}" target="_blank" rel="noopener">Ver no F1Laps ↗</a></div>`;
+}
+
+function modeNote(){
+  if(mode === "race") return `<div class="note"><b>TC médio ou desligado</b>Se a traseira escapar na saída das curvas lentas, baixe o diferencial em aceleração 10 pontos (ex.: 100 para 90). Se o pneu traseiro superaquecer no stint, faça o mesmo.</div>`;
+  if(mode === "wet") return `<div class="note"><b>Pilotando na chuva</b>Acelerador progressivo na saída, fuja das zebras e das faixas brancas, freie um pouco antes. Intermediário enquanto não houver água acumulada.</div>`;
+  return `<div class="note"><b>Setup de volta rápida</b>É mais nervoso que o de corrida. Se a traseira escapar, use TC médio ou baixe o diferencial em aceleração para 80. Use só na classificação.</div>`;
+}
+
 function renderSheet(t){
-  const s = t[mode];
+  const s = setup(t, mode);
   $("#shFlag").textContent = t.flag;
   $("#shName").textContent = t.name;
-  $("#shSub").textContent = `${t.sub} · Rodada ${t.r}`;
+  $("#shSub").textContent = t.r ? `${t.sub} · Rodada ${t.r}` : `${t.sub} · Fora do calendário 2026`;
   $("#tagDf").textContent = DF_LABEL[t.df];
   shBody.innerHTML = `
+    ${origin(t)}
     <div class="sec"><h3>Aerodinâmica</h3><div class="card">
       ${row("Asa dianteira", s.fw)}
       ${row("Asa traseira", s.rw)}
     </div></div>
     <div class="sec"><h3>Transmissão</h3><div class="card">
-      ${row("Diferencial (aceleração ativa)", K.don, "%")}
+      ${row("Diferencial (aceleração ativa)", s.don, "%")}
       ${row("Diferencial (aceleração inativa)", s.doff, "%")}
     </div></div>
     <div class="sec"><h3>Geometria da suspensão</h3><div class="card">
-      ${row("Cambagem dianteira", K.cf.toFixed(2), "°")}
-      ${row("Cambagem traseira", K.cr.toFixed(2), "°")}
-      ${row("Convergência dianteira", K.tf.toFixed(2), "°")}
-      ${row("Convergência traseira", K.tr.toFixed(2), "°")}
+      ${row("Cambagem dianteira", f2(s.cf), "°")}
+      ${row("Cambagem traseira", f2(s.cr), "°")}
+      ${row("Convergência dianteira", f2(s.tf), "°")}
+      ${row("Convergência traseira", f2(s.tr), "°")}
     </div></div>
     <div class="sec"><h3>Suspensão</h3><div class="card">
       ${row("Suspensão dianteira", s.sf)}
@@ -474,20 +578,22 @@ function renderSheet(t){
       ${row("Altura traseira", s.hr)}
     </div></div>
     <div class="sec"><h3>Freios</h3><div class="card">
+      ${row("Pressão dos freios", s.bp, "%")}
       ${row("Balanceamento do freio dianteiro", s.bb, "%")}
-      ${row("Pressão dos freios", K.bp, "%")}
     </div></div>
     <div class="sec"><h3>Pneus</h3><div class="card">
-      ${row("Pressão dianteira", s.pf.toFixed(1), "psi")}
-      ${row("Pressão traseira", s.pr.toFixed(1), "psi")}
+      ${row("Dianteiro direito", f1(s.pfr), "psi")}
+      ${row("Dianteiro esquerdo", f1(s.pfl), "psi")}
+      ${row("Traseiro direito", f1(s.prr), "psi")}
+      ${row("Traseiro esquerdo", f1(s.prl), "psi")}
     </div></div>
+    ${modeNote()}
     <div class="note"><b>Dica de pista</b>${t.tip}</div>
     <div class="note"><b>Estratégia</b>${t.strat}</div>
     <div class="actions">
       <button class="btn copy" id="btnCopy">Copiar setup</button>
       <button class="btn mark ${done[t.id] ? "on" : ""}" id="btnMark">${done[t.id] ? "✓ Aplicado" : "Marcar aplicado"}</button>
-    </div>
-    <div class="src">${SRC_LABEL[t.src]}</div>`;
+    </div>`;
   $("#btnCopy").addEventListener("click", () => copySetup(t));
   $("#btnMark").addEventListener("click", () => toggleDone(t));
 }
@@ -495,6 +601,7 @@ function renderSheet(t){
 function openSheet(t){
   current = t;
   renderSheet(t);
+  shBody.scrollTop = 0;
   overlay.classList.add("open");
   sheet.classList.add("open");
   document.body.style.overflow = "hidden";
@@ -507,28 +614,29 @@ function closeSheet(){
 }
 
 function copySetup(t){
-  const s = t[mode];
-  const m = mode === "race" ? "CORRIDA" : "CLASSIFICAÇÃO";
+  const s = setup(t, mode);
   const txt =
-`${t.name.toUpperCase()} · ${m} · SECO
+`${t.name.toUpperCase()} · ${MODES[mode].copy}
 Asa dianteira: ${s.fw}
 Asa traseira: ${s.rw}
-Diferencial (aceleração ativa): ${K.don}%
+Diferencial (aceleração ativa): ${s.don}%
 Diferencial (aceleração inativa): ${s.doff}%
-Cambagem dianteira: ${K.cf.toFixed(2)}
-Cambagem traseira: ${K.cr.toFixed(2)}
-Convergência dianteira: ${K.tf.toFixed(2)}
-Convergência traseira: ${K.tr.toFixed(2)}
+Cambagem dianteira: ${f2(s.cf)}
+Cambagem traseira: ${f2(s.cr)}
+Convergência dianteira: ${f2(s.tf)}
+Convergência traseira: ${f2(s.tr)}
 Suspensão dianteira: ${s.sf}
 Suspensão traseira: ${s.sr}
 Barra estabiliz. dianteira: ${s.af}
 Barra estabiliz. traseira: ${s.ar}
 Altura dianteira: ${s.hf}
 Altura traseira: ${s.hr}
+Pressão dos freios: ${s.bp}%
 Balanceamento do freio dianteiro: ${s.bb}%
-Pressão dos freios: ${K.bp}%
-Pressão dianteira: ${s.pf.toFixed(1)} psi
-Pressão traseira: ${s.pr.toFixed(1)} psi`;
+Pneu dianteiro direito: ${f1(s.pfr)} psi
+Pneu dianteiro esquerdo: ${f1(s.pfl)} psi
+Pneu traseiro direito: ${f1(s.prr)} psi
+Pneu traseiro esquerdo: ${f1(s.prl)} psi`;
   const ok = () => toast("Setup copiado");
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(txt).then(ok).catch(() => fallbackCopy(txt, ok));
@@ -545,7 +653,7 @@ function fallbackCopy(txt, ok){
 function toggleDone(t){
   done[t.id] = !done[t.id];
   if(!done[t.id]) delete done[t.id];
-  localStorage.setItem("apex.done", JSON.stringify(done));
+  try{ localStorage.setItem("apex.done", JSON.stringify(done)); }catch(e){}
   renderSheet(t);
   renderList($("#q").value);
 }
@@ -559,10 +667,10 @@ function toast(msg){
   toastTimer = setTimeout(() => el.classList.remove("show"), 1600);
 }
 
-$("#tabRace").addEventListener("click", () => setMode("race"));
-$("#tabQuali").addEventListener("click", () => setMode("quali"));
-$("#miniRace").addEventListener("click", () => setMode("race"));
-$("#miniQuali").addEventListener("click", () => setMode("quali"));
+Object.keys(MODES).forEach(k => {
+  $("#tab-" + k).addEventListener("click", () => setMode(k));
+  $("#mini-" + k).addEventListener("click", () => setMode(k));
+});
 $("#shClose").addEventListener("click", closeSheet);
 overlay.addEventListener("click", closeSheet);
 document.addEventListener("keydown", e => { if(e.key === "Escape") closeSheet(); });
